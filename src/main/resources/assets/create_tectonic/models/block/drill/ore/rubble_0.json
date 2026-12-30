@@ -1,0 +1,1 @@
+{"loader":"neoforge:obj","model":"create_tectonic:models/block/drill/ore/obj/rubble_0.obj","flip_v":true,"automatic_culling":false,"render_type":"minecraft:cutout","textures":{"ground":"create_tectonic:block/drill/ore/carve","particle":"create_tectonic:block/drill/ore/carve"}}

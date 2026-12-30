@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" ST","SBS","RS "],"key":{"S":{"item":"create:brass_sheet"},"T":{"item":"minecraft:amethyst_shard"},"B":{"item":"create_tectonic:head_iron_amethyst"},"R":{"item":"create_tectonic:reinforced_iron_sheet"}},"result":{"id":"create_tectonic:head_brass_amethyst","count":1}}

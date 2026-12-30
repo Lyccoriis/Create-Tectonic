@@ -1,0 +1,1 @@
+{"item":"minecraft:coal","spawn_weight":45,"cluster_size":14,"min_reserve":300,"max_reserve":50000,"depletion_rate":1,"required_head":"iron","dimensions":["minecraft:overworld"],"biome_bonuses":[{"tag":"c:is_swamp","rarity":2.0,"size":1.2},{"tag":"minecraft:is_forest","rarity":1.5}]}

@@ -1,0 +1,17 @@
+package com.lycoris.tectonic.mixin.client;
+
+import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.world.item.CreativeModeTab;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+
+@Mixin(CreativeModeInventoryScreen.class)
+public interface CreativeScreenAccessor {
+    @Accessor("selectedTab")
+    static CreativeModeTab create_tectonic$selectedTab() {
+        throw new AssertionError();
+    }
+
+    @Accessor("scrollOffs")
+    float create_tectonic$scrollOffs();
+}

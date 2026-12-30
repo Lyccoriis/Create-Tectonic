@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" ST","SBS","RS "],"key":{"S":{"item":"minecraft:diamond"},"T":{"item":"minecraft:quartz"},"B":{"item":"create_tectonic:head_brass_quartz"},"R":{"item":"create_tectonic:reinforced_iron_sheet"}},"result":{"id":"create_tectonic:head_diamond_quartz","count":1}}

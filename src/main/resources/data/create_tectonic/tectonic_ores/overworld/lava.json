@@ -1,0 +1,1 @@
+{"fluid":"minecraft:lava","mb_per_operation":250,"spawn_weight":13,"cluster_size":3,"min_reserve":5000,"max_reserve":20000,"depletion_rate":1,"required_head":"brass","dimensions":["minecraft:overworld"],"biome_bonuses":[{"tag":"c:is_hot","rarity":2.0},{"tag":"c:is_dry","rarity":1.5}],"biome_blacklist":[{"tag":"c:is_snowy"},{"tag":"c:is_aquatic"}]}

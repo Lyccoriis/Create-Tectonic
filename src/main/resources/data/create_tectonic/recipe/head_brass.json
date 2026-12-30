@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" BB","BAB","RB "],"key":{"B":{"item":"create:brass_sheet"},"A":{"item":"create:brass_block"},"R":{"item":"create_tectonic:reinforced_iron_sheet"}},"result":{"id":"create_tectonic:head_brass","count":1}}

@@ -1,0 +1,1 @@
+{"loader":"neoforge:obj","model":"create_tectonic:models/block/survey/auger/obj/head.obj","flip_v":true,"automatic_culling":false,"render_type":"minecraft:cutout","textures":{"machine":"create_tectonic:block/survey/auger/head_brass_amethyst","particle":"create_tectonic:block/survey/auger/head_brass_amethyst"}}

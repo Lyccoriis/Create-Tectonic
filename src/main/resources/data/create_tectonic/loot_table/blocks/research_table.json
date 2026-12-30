@@ -1,0 +1,1 @@
+{"type":"minecraft:block","pools":[{"bonus_rolls":0.0,"entries":[{"type":"minecraft:item","name":"create_tectonic:research_table"}],"conditions":[{"condition":"minecraft:block_state_property","block":"create_tectonic:research_table","properties":{"part":"main"}}],"rolls":1.0}],"random_sequence":"create_tectonic:blocks/research_table"}

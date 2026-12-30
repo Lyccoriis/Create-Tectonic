@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" R ","PBP"," R "],"key":{"R":{"item":"create_tectonic:reinforced_phosphor_bulb"},"P":{"item":"minecraft:paper"},"B":{"item":"create:clipboard"}},"result":{"id":"create_tectonic:drill_manifest","count":1}}

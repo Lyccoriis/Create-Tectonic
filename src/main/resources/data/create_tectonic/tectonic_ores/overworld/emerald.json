@@ -1,0 +1,1 @@
+{"item":"minecraft:emerald","spawn_weight":4,"cluster_size":2,"min_reserve":10,"max_reserve":6000,"depletion_rate":1,"required_head":"diamond","dimensions":["minecraft:overworld"],"biome_bonuses":[{"tag":"c:is_mountain","rarity":3.0},{"tag":"c:is_windswept","rarity":2.0}],"biome_blacklist":[{"tag":"c:is_wet/overworld"}],"junk_drops":[]}

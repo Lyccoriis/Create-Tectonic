@@ -1,0 +1,1 @@
+{"parent":"item/generated","textures":{"layer0":"create_tectonic:item/fieldsampling/bag"},"overrides":[{"predicate":{"create_tectonic:open":1},"model":"create_tectonic:item/field_sample_bag_open"}]}

@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" ST","SBS","RS "],"key":{"S":{"item":"create:brass_sheet"},"T":{"item":"minecraft:obsidian"},"B":{"item":"create_tectonic:head_iron_obsidian"},"R":{"item":"create_tectonic:reinforced_iron_sheet"}},"result":{"id":"create_tectonic:head_brass_obsidian","count":1}}

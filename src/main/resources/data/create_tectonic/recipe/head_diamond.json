@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" DD","DAD","RD "],"key":{"D":{"item":"create_tectonic:diamond_sheet"},"A":{"item":"minecraft:diamond"},"R":{"item":"create_tectonic:reinforced_iron_sheet"}},"result":{"id":"create_tectonic:head_diamond","count":1}}

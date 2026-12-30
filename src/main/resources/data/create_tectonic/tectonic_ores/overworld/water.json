@@ -1,0 +1,1 @@
+{"fluid":"minecraft:water","mb_per_operation":500,"spawn_weight":8,"cluster_size":4,"min_reserve":50000,"max_reserve":250000,"depletion_rate":1,"required_head":"iron","dimensions":["minecraft:overworld"],"biome_bonuses":[{"tag":"c:is_aquatic","rarity":2.5,"size":1.2,"reserve":1.25},{"tag":"c:is_swamp","rarity":1.5}],"biome_blacklist":[{"tag":"c:is_dry"},{"tag":"c:is_sandy"}]}

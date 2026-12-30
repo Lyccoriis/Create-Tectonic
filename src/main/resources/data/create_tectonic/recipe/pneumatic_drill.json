@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" P ","CMC"," A "],"key":{"P":{"item":"create:precision_mechanism"},"C":{"item":"create:copper_sheet"},"M":{"item":"create:fluid_pipe"},"A":{"item":"create:andesite_alloy"}},"result":{"id":"create_tectonic:pneumatic_drill","count":1}}

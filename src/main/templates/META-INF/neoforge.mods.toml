@@ -1,0 +1,43 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="${mod_license}"
+
+[[mixins]]
+config="create_tectonic.mixins.json"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="Lycoris, MrUranium, CodeZero0"
+description='''
+        Deep chunk drilling powered by Create.
+    '''
+
+[[dependencies.create_tectonic]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.create_tectonic]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.create_tectonic]]
+modId="create"
+type="required"
+versionRange="[6.0.10,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.create_tectonic]]
+modId="sable"
+type="optional"
+versionRange="[2.0.5,)"
+ordering="AFTER"
+side="BOTH"

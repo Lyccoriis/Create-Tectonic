@@ -1,0 +1,1 @@
+{"loader":"neoforge:obj","model":"create_tectonic:models/block/drill/fracking/obj/frame.obj","flip_v":true,"automatic_culling":false,"render_type":"minecraft:cutout","textures":{"fracking":"create_tectonic:block/drill/fracking/fracking_drill","particle":"create_tectonic:block/drill/fracking/particle"}}

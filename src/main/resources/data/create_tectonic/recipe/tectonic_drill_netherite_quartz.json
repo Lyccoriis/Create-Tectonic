@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":[" H "," R "," A "],"key":{"H":{"item":"create_tectonic:head_netherite_quartz"},"R":{"item":"create_tectonic:reinforced_casing"},"A":{"item":"create:shaft"}},"result":{"id":"create_tectonic:tectonic_drill","count":1,"components":{"create_tectonic:head_type":"NETHERITE_QUARTZ"}}}
