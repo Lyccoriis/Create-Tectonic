@@ -1,1 +1,10 @@
-{"type":"minecraft:crafting_shaped","pattern":[" SI","L L","LLL"],"key":{"S":{"item":"minecraft:string"},"I":{"item":"minecraft:iron_nugget"},"L":{"item":"minecraft:leather"}},"result":{"id":"create_tectonic:field_sample_bag","count":1}}
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [" SI", "L L", "LLL"],
+    "key": {
+        "S": {"item": "minecraft:string"},
+        "I": {"item": "minecraft:iron_nugget"},
+        "L": {"item": "minecraft:leather"}
+    },
+    "result": {"id": "create_tectonic:field_sample_bag", "count": 1}
+}

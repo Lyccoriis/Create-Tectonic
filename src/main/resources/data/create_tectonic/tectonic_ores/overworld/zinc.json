@@ -1,1 +1,21 @@
-{"item":"create:raw_zinc","spawn_weight":20,"cluster_size":8,"min_reserve":150,"max_reserve":40000,"depletion_rate":1,"required_head":"iron","dimensions":["minecraft:overworld"],"biome_bonuses":[{"tag":"c:is_mountain","rarity":1.5}],"junk_drops":[{"item":"minecraft:cobblestone","weight":30},{"item":"minecraft:gravel","weight":20},{"item":"minecraft:tuff","weight":15},{"item":"minecraft:stone","weight":5},{"item":"create:asurine","weight":30}],"name_prefixes":["deposit.create_tectonic.zinc.zincian","deposit.create_tectonic.zinc.sphaleritic","deposit.create_tectonic.zinc.calamine","deposit.create_tectonic.zinc.smithsonite","deposit.create_tectonic.zinc.galvanic"]}
+{
+    "item": "create:raw_zinc",
+    "spawn_weight": 20,
+    "cluster_size": 8,
+    "min_reserve": 150,
+    "max_reserve": 40000,
+    "depletion_rate": 1,
+    "required_head": "iron",
+    "dimensions": ["minecraft:overworld"],
+    "biome_bonuses": [
+        {"tag": "c:is_mountain", "rarity": 1.5}
+    ],
+    "junk_drops": [
+        {"item": "minecraft:cobblestone", "weight": 30},
+        {"item": "minecraft:gravel", "weight": 20},
+        {"item": "minecraft:tuff", "weight": 15},
+        {"item": "minecraft:stone", "weight": 5},
+        {"item": "create:asurine", "weight": 30}
+    ],
+    "name_prefixes": ["deposit.create_tectonic.zinc.zincian", "deposit.create_tectonic.zinc.sphaleritic", "deposit.create_tectonic.zinc.calamine", "deposit.create_tectonic.zinc.smithsonite", "deposit.create_tectonic.zinc.galvanic"]
+}

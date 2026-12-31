@@ -1,1 +1,8 @@
-{"parent":"create_tectonic:block/portabledrill/head","textures":{"head":"create_tectonic:block/survey/auger/head_iron_amethyst","crown":"create_tectonic:block/portabledrill/crown_iron","particle":"create_tectonic:block/survey/auger/head_iron_amethyst"}}
+{
+    "parent": "create_tectonic:block/portabledrill/head",
+    "textures": {
+        "head": "create_tectonic:block/survey/auger/head_iron_amethyst",
+        "crown": "create_tectonic:block/portabledrill/crown_iron",
+        "particle": "create_tectonic:block/survey/auger/head_iron_amethyst"
+    }
+}

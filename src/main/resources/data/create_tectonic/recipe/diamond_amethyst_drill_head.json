@@ -1,1 +1,11 @@
-{"type":"minecraft:crafting_shaped","pattern":[" ST","SBS","RS "],"key":{"S":{"item":"minecraft:diamond"},"T":{"item":"minecraft:amethyst_shard"},"B":{"item":"create_tectonic:head_brass_amethyst"},"R":{"item":"create_tectonic:reinforced_iron_sheet"}},"result":{"id":"create_tectonic:head_diamond_amethyst","count":1}}
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [" ST", "SBS", "RS "],
+    "key": {
+        "S": {"item": "minecraft:diamond"},
+        "T": {"item": "minecraft:amethyst_shard"},
+        "B": {"item": "create_tectonic:head_brass_amethyst"},
+        "R": {"item": "create_tectonic:reinforced_iron_sheet"}
+    },
+    "result": {"id": "create_tectonic:head_diamond_amethyst", "count": 1}
+}

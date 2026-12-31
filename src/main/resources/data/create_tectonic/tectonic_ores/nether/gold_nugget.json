@@ -1,1 +1,17 @@
-{"item":"minecraft:gold_nugget","spawn_weight":30,"cluster_size":8,"min_reserve":80,"max_reserve":4000,"depletion_rate":1,"required_head":"brass","dimensions":["minecraft:the_nether"],"biome_bonuses":[{"biome":"minecraft:basalt_deltas","rarity":2.0},{"biome":"minecraft:crimson_forest","rarity":1.5}],"biome_blacklist":[],"junk_drops":[],"name_prefixes":["deposit.create_tectonic.gold_nugget.disseminated","deposit.create_tectonic.gold_nugget.peppered","deposit.create_tectonic.gold_nugget.specular","deposit.create_tectonic.gold_nugget.interstitial"]}
+{
+    "item": "minecraft:gold_nugget",
+    "spawn_weight": 30,
+    "cluster_size": 8,
+    "min_reserve": 80,
+    "max_reserve": 4000,
+    "depletion_rate": 1,
+    "required_head": "brass",
+    "dimensions": ["minecraft:the_nether"],
+    "biome_bonuses": [
+        {"biome": "minecraft:basalt_deltas", "rarity": 2.0},
+        {"biome": "minecraft:crimson_forest", "rarity": 1.5}
+    ],
+    "biome_blacklist": [],
+    "junk_drops": [],
+    "name_prefixes": ["deposit.create_tectonic.gold_nugget.disseminated", "deposit.create_tectonic.gold_nugget.peppered", "deposit.create_tectonic.gold_nugget.specular", "deposit.create_tectonic.gold_nugget.interstitial"]
+}

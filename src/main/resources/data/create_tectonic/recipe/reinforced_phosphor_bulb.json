@@ -1,1 +1,9 @@
-{"type":"minecraft:crafting_shaped","pattern":["F","S"],"key":{"F":{"item":"create_tectonic:phosphor_bronze"},"S":{"item":"create_tectonic:reinforced_iron_sheet"}},"result":{"id":"create_tectonic:reinforced_phosphor_bulb","count":1}}
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["F", "S"],
+    "key": {
+        "F": {"item": "create_tectonic:phosphor_bronze"},
+        "S": {"item": "create_tectonic:reinforced_iron_sheet"}
+    },
+    "result": {"id": "create_tectonic:reinforced_phosphor_bulb", "count": 1}
+}

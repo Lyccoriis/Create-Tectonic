@@ -1,1 +1,13 @@
-{"type":"minecraft:ore","config":{"discard_chance_on_air_exposure":0.0,"size":14,"targets":[{"state":{"Name":"create_tectonic:phosphor_ore"},"target":{"predicate_type":"minecraft:tag_match","tag":"minecraft:base_stone_nether"}}]}}
+{
+    "type": "minecraft:ore",
+    "config": {
+        "discard_chance_on_air_exposure": 0.0,
+        "size": 14,
+        "targets": [
+            {
+                "state": {"Name": "create_tectonic:phosphor_ore"},
+                "target": {"predicate_type": "minecraft:tag_match", "tag": "minecraft:base_stone_nether"}
+            }
+        ]
+    }
+}

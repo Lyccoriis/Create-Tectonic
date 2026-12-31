@@ -1,1 +1,22 @@
-{"values":["create_tectonic:fracking_drill","create_tectonic:drill_structure","create_tectonic:ore_drill","create_tectonic:ore_drill_structure","create_tectonic:ore_drill_port","create_tectonic:survey_auger","create_tectonic:survey_auger_structure","create_tectonic:survey_auger_port","create_tectonic:research_table","create_tectonic:reinforced_casing","create_tectonic:reinforced_encased_shaft","create_tectonic:reinforced_encased_cogwheel","create_tectonic:reinforced_encased_large_cogwheel","create_tectonic:reinforced_encased_fluid_pipe","create_tectonic:tectonic_drill","create_tectonic:phosphor_ore","create_tectonic:portable_drill","create_tectonic:portable_drill_top"]}
+{
+    "values": [
+        "create_tectonic:fracking_drill",
+        "create_tectonic:drill_structure",
+        "create_tectonic:ore_drill",
+        "create_tectonic:ore_drill_structure",
+        "create_tectonic:ore_drill_port",
+        "create_tectonic:survey_auger",
+        "create_tectonic:survey_auger_structure",
+        "create_tectonic:survey_auger_port",
+        "create_tectonic:research_table",
+        "create_tectonic:reinforced_casing",
+        "create_tectonic:reinforced_encased_shaft",
+        "create_tectonic:reinforced_encased_cogwheel",
+        "create_tectonic:reinforced_encased_large_cogwheel",
+        "create_tectonic:reinforced_encased_fluid_pipe",
+        "create_tectonic:tectonic_drill",
+        "create_tectonic:phosphor_ore",
+        "create_tectonic:portable_drill",
+        "create_tectonic:portable_drill_top"
+    ]
+}

@@ -1,1 +1,17 @@
-{"type":"create:mechanical_crafting","pattern":["RBRBR","IGDGI","CSFSC"],"key":{"R":{"item":"create_tectonic:reinforced_iron_sheet"},"B":{"item":"create_tectonic:reinforced_phosphor_bulb"},"I":{"item":"create:metal_girder"},"G":{"item":"create:gearbox"},"D":{"item":"create_tectonic:seismic_mechanism"},"C":{"item":"create_tectonic:reinforced_casing"},"S":{"item":"create:mechanical_drill"},"F":{"item":"create:andesite_funnel"}},"result":{"count":1,"id":"create_tectonic:ore_drill"},"accept_mirrored":false,"show_notification":true}
+{
+    "type": "create:mechanical_crafting",
+    "pattern": ["RBRBR", "IGDGI", "CSFSC"],
+    "key": {
+        "R": {"item": "create_tectonic:reinforced_iron_sheet"},
+        "B": {"item": "create_tectonic:reinforced_phosphor_bulb"},
+        "I": {"item": "create:metal_girder"},
+        "G": {"item": "create:gearbox"},
+        "D": {"item": "create_tectonic:seismic_mechanism"},
+        "C": {"item": "create_tectonic:reinforced_casing"},
+        "S": {"item": "create:mechanical_drill"},
+        "F": {"item": "create:andesite_funnel"}
+    },
+    "result": {"count": 1, "id": "create_tectonic:ore_drill"},
+    "accept_mirrored": false,
+    "show_notification": true
+}

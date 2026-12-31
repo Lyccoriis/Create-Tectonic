@@ -1,1 +1,7 @@
-{"type":"minecraft:smithing_transform","template":{"item":"create_tectonic:amethyst_smithing_template"},"base":{"item":"create_tectonic:head_netherite"},"addition":{"item":"minecraft:amethyst_block"},"result":{"id":"create_tectonic:head_netherite_amethyst"}}
+{
+    "type": "minecraft:smithing_transform",
+    "template": {"item": "create_tectonic:amethyst_smithing_template"},
+    "base": {"item": "create_tectonic:head_netherite"},
+    "addition": {"item": "minecraft:amethyst_block"},
+    "result": {"id": "create_tectonic:head_netherite_amethyst"}
+}

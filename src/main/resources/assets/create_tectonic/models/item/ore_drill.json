@@ -1,1 +1,24 @@
-{"loader":"neoforge:composite","gui_light":"side","textures":{"particle":"create_tectonic:block/drill/ore/ore_drill"},"children":{"frame":{"parent":"create_tectonic:block/drill/ore/frame"},"carriage":{"parent":"create_tectonic:block/drill/ore/carriage"},"ram":{"parent":"create_tectonic:block/drill/ore/ram"},"drum":{"parent":"create_tectonic:block/drill/ore/drum"},"sleeve":{"parent":"create_tectonic:block/drill/ore/sleeve"},"bearing":{"parent":"create_tectonic:block/drill/ore/bearing"}},"display":{"gui":{"rotation":[30,225,0],"translation":[0.0,-1.95,-1.13],"scale":[0.141,0.141,0.141]},"ground":{"rotation":[0,0,0],"translation":[0.0,2.04,0.0],"scale":[0.06,0.06,0.06]},"fixed":{"rotation":[0,0,0],"translation":[0.0,-1.76,0.0],"scale":[0.11,0.11,0.11]},"thirdperson_righthand":{"rotation":[75,45,0],"translation":[0.0,2.21,-1.08],"scale":[0.07,0.07,0.07]},"thirdperson_lefthand":{"rotation":[75,-45,0],"translation":[0.0,2.21,-1.08],"scale":[0.07,0.07,0.07]},"firstperson_righthand":{"rotation":[0,45,0],"translation":[0.0,-1.28,0.0],"scale":[0.08,0.08,0.08]},"firstperson_lefthand":{"rotation":[0,-45,0],"translation":[0.0,-1.28,0.0],"scale":[0.08,0.08,0.08]}}}
+{
+    "loader": "neoforge:composite",
+    "gui_light": "side",
+    "textures": {
+        "particle": "create_tectonic:block/drill/ore/ore_drill"
+    },
+    "children": {
+        "frame": {"parent": "create_tectonic:block/drill/ore/frame"},
+        "carriage": {"parent": "create_tectonic:block/drill/ore/carriage"},
+        "ram": {"parent": "create_tectonic:block/drill/ore/ram"},
+        "drum": {"parent": "create_tectonic:block/drill/ore/drum"},
+        "sleeve": {"parent": "create_tectonic:block/drill/ore/sleeve"},
+        "bearing": {"parent": "create_tectonic:block/drill/ore/bearing"}
+    },
+    "display": {
+        "gui": {"rotation": [30, 225, 0], "translation": [0.0, -1.95, -1.13], "scale": [0.141, 0.141, 0.141]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0.0, 2.04, 0.0], "scale": [0.06, 0.06, 0.06]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [0.0, -1.76, 0.0], "scale": [0.11, 0.11, 0.11]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0.0, 2.21, -1.08], "scale": [0.07, 0.07, 0.07]},
+        "thirdperson_lefthand": {"rotation": [75, -45, 0], "translation": [0.0, 2.21, -1.08], "scale": [0.07, 0.07, 0.07]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0.0, -1.28, 0.0], "scale": [0.08, 0.08, 0.08]},
+        "firstperson_lefthand": {"rotation": [0, -45, 0], "translation": [0.0, -1.28, 0.0], "scale": [0.08, 0.08, 0.08]}
+    }
+}

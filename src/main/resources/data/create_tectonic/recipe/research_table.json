@@ -1,1 +1,10 @@
-{"type":"minecraft:crafting_shaped","pattern":["I I","WCW"],"key":{"I":{"item":"create:iron_sheet"},"W":{"tag":"minecraft:planks"},"C":{"item":"create:andesite_casing"}},"result":{"id":"create_tectonic:research_table","count":1}}
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["I I", "WCW"],
+    "key": {
+        "I": {"item": "create:iron_sheet"},
+        "W": {"tag": "minecraft:planks"},
+        "C": {"item": "create:andesite_casing"}
+    },
+    "result": {"id": "create_tectonic:research_table", "count": 1}
+}

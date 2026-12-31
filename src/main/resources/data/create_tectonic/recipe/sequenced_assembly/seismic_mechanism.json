@@ -1,1 +1,47 @@
-{"type":"create:sequenced_assembly","ingredient":{"item":"create_tectonic:reinforced_iron_sheet"},"loops":3,"results":[{"chance":120.0,"id":"create_tectonic:seismic_mechanism"},{"chance":8.0,"id":"create:iron_sheet"},{"chance":8.0,"id":"create:andesite_alloy"},{"chance":5.0,"id":"create:cogwheel"},{"chance":3.0,"id":"minecraft:iron_nugget"},{"chance":2.0,"id":"create:shaft"},{"id":"minecraft:iron_ingot"}],"sequence":[{"type":"create:deploying","ingredients":[{"item":"create_tectonic:incomplete_seismic_mechanism"},{"item":"create:cogwheel"}],"results":[{"id":"create_tectonic:incomplete_seismic_mechanism"}]},{"type":"create:deploying","ingredients":[{"item":"create_tectonic:incomplete_seismic_mechanism"},{"item":"create:iron_sheet"}],"results":[{"id":"create_tectonic:incomplete_seismic_mechanism"}]},{"type":"create:deploying","ingredients":[{"item":"create_tectonic:incomplete_seismic_mechanism"},{"item":"create_tectonic:reinforced_phosphor_bulb"}],"results":[{"id":"create_tectonic:incomplete_seismic_mechanism"}]}],"transitional_item":{"id":"create_tectonic:incomplete_seismic_mechanism"}}
+{
+    "type": "create:sequenced_assembly",
+    "ingredient": {"item": "create_tectonic:reinforced_iron_sheet"},
+    "loops": 3,
+    "results": [
+        {"chance": 120.0, "id": "create_tectonic:seismic_mechanism"},
+        {"chance": 8.0, "id": "create:iron_sheet"},
+        {"chance": 8.0, "id": "create:andesite_alloy"},
+        {"chance": 5.0, "id": "create:cogwheel"},
+        {"chance": 3.0, "id": "minecraft:iron_nugget"},
+        {"chance": 2.0, "id": "create:shaft"},
+        {"id": "minecraft:iron_ingot"}
+    ],
+    "sequence": [
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {"item": "create_tectonic:incomplete_seismic_mechanism"},
+                {"item": "create:cogwheel"}
+            ],
+            "results": [
+                {"id": "create_tectonic:incomplete_seismic_mechanism"}
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {"item": "create_tectonic:incomplete_seismic_mechanism"},
+                {"item": "create:iron_sheet"}
+            ],
+            "results": [
+                {"id": "create_tectonic:incomplete_seismic_mechanism"}
+            ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {"item": "create_tectonic:incomplete_seismic_mechanism"},
+                {"item": "create_tectonic:reinforced_phosphor_bulb"}
+            ],
+            "results": [
+                {"id": "create_tectonic:incomplete_seismic_mechanism"}
+            ]
+        }
+    ],
+    "transitional_item": {"id": "create_tectonic:incomplete_seismic_mechanism"}
+}

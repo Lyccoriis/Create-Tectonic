@@ -1,1 +1,11 @@
-{"parent":"create:block/encased_large_cogwheel/block_bottom","render_type":"minecraft:cutout_mipped","textures":{"casing":"create_tectonic:block/casing/reinforced","particle":"create_tectonic:block/casing/reinforced","1":"create_tectonic:block/casing/reinforced","4":"create_tectonic:block/casing/reinforced_opening","side":"create_tectonic:block/casing/reinforced_cogwheel_side_connected"}}
+{
+    "parent": "create:block/encased_large_cogwheel/block_bottom",
+    "render_type": "minecraft:cutout_mipped",
+    "textures": {
+        "casing": "create_tectonic:block/casing/reinforced",
+        "particle": "create_tectonic:block/casing/reinforced",
+        "1": "create_tectonic:block/casing/reinforced",
+        "4": "create_tectonic:block/casing/reinforced_opening",
+        "side": "create_tectonic:block/casing/reinforced_cogwheel_side_connected"
+    }
+}

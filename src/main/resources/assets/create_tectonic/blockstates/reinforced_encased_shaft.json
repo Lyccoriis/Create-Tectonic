@@ -1,1 +1,7 @@
-{"variants":{"axis=x":{"model":"create_tectonic:block/casing/reinforced_shaft","uvlock":true,"x":90,"y":90},"axis=y":{"model":"create_tectonic:block/casing/reinforced_shaft","uvlock":true},"axis=z":{"model":"create_tectonic:block/casing/reinforced_shaft","uvlock":true,"x":90,"y":180}}}
+{
+    "variants": {
+        "axis=x": {"model": "create_tectonic:block/casing/reinforced_shaft", "uvlock": true, "x": 90, "y": 90},
+        "axis=y": {"model": "create_tectonic:block/casing/reinforced_shaft", "uvlock": true},
+        "axis=z": {"model": "create_tectonic:block/casing/reinforced_shaft", "uvlock": true, "x": 90, "y": 180}
+    }
+}

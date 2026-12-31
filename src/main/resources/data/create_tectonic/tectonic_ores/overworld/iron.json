@@ -1,1 +1,25 @@
-{"item":"minecraft:raw_iron","spawn_weight":40,"cluster_size":10,"min_reserve":150,"max_reserve":45000,"depletion_rate":1,"required_head":"iron","dimensions":["minecraft:overworld"],"biome_bonuses":[{"tag":"c:is_mountain","rarity":1.8},{"biome":"minecraft:dripstone_caves","rarity":1.5},{"tag":"c:is_plains","rarity":1.3},{"tag":"c:is_savanna","rarity":1.2}],"biome_blacklist":[],"junk_drops":[{"item":"minecraft:cobblestone","weight":30},{"item":"minecraft:gravel","weight":20},{"item":"minecraft:tuff","weight":15},{"item":"minecraft:stone","weight":5},{"item":"create:crimsite","weight":30}],"name_prefixes":["deposit.create_tectonic.iron.ferreous","deposit.create_tectonic.iron.sideritic","deposit.create_tectonic.iron.ferruginous","deposit.create_tectonic.iron.sidereal","deposit.create_tectonic.iron.martitic"]}
+{
+    "item": "minecraft:raw_iron",
+    "spawn_weight": 40,
+    "cluster_size": 10,
+    "min_reserve": 150,
+    "max_reserve": 45000,
+    "depletion_rate": 1,
+    "required_head": "iron",
+    "dimensions": ["minecraft:overworld"],
+    "biome_bonuses": [
+        {"tag": "c:is_mountain", "rarity": 1.8},
+        {"biome": "minecraft:dripstone_caves", "rarity": 1.5},
+        {"tag": "c:is_plains", "rarity": 1.3},
+        {"tag": "c:is_savanna", "rarity": 1.2}
+    ],
+    "biome_blacklist": [],
+    "junk_drops": [
+        {"item": "minecraft:cobblestone", "weight": 30},
+        {"item": "minecraft:gravel", "weight": 20},
+        {"item": "minecraft:tuff", "weight": 15},
+        {"item": "minecraft:stone", "weight": 5},
+        {"item": "create:crimsite", "weight": 30}
+    ],
+    "name_prefixes": ["deposit.create_tectonic.iron.ferreous", "deposit.create_tectonic.iron.sideritic", "deposit.create_tectonic.iron.ferruginous", "deposit.create_tectonic.iron.sidereal", "deposit.create_tectonic.iron.martitic"]
+}

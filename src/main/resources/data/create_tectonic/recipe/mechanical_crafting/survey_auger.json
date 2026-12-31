@@ -1,1 +1,18 @@
-{"type":"create:mechanical_crafting","pattern":["  S  "," RGR ","BPMPB"," ICI ","C H C"],"key":{"S":{"item":"create:shaft"},"R":{"item":"create_tectonic:reinforced_iron_sheet"},"G":{"item":"create:gearbox"},"B":{"item":"create_tectonic:reinforced_phosphor_bulb"},"P":{"item":"create:precision_mechanism"},"M":{"item":"create_tectonic:seismic_mechanism"},"I":{"item":"create:metal_girder"},"C":{"item":"create_tectonic:reinforced_casing"},"H":{"item":"create_tectonic:head_brass"}},"result":{"count":1,"id":"create_tectonic:survey_auger"},"accept_mirrored":false,"show_notification":true}
+{
+    "type": "create:mechanical_crafting",
+    "pattern": ["  S  ", " RGR ", "BPMPB", " ICI ", "C H C"],
+    "key": {
+        "S": {"item": "create:shaft"},
+        "R": {"item": "create_tectonic:reinforced_iron_sheet"},
+        "G": {"item": "create:gearbox"},
+        "B": {"item": "create_tectonic:reinforced_phosphor_bulb"},
+        "P": {"item": "create:precision_mechanism"},
+        "M": {"item": "create_tectonic:seismic_mechanism"},
+        "I": {"item": "create:metal_girder"},
+        "C": {"item": "create_tectonic:reinforced_casing"},
+        "H": {"item": "create_tectonic:head_brass"}
+    },
+    "result": {"count": 1, "id": "create_tectonic:survey_auger"},
+    "accept_mirrored": false,
+    "show_notification": true
+}

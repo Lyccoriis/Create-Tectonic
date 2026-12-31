@@ -1,1 +1,11 @@
-{"loader":"neoforge:obj","model":"create_tectonic:models/block/drill/ore/obj/head.obj","flip_v":true,"automatic_culling":false,"render_type":"minecraft:cutout","textures":{"head":"create_tectonic:block/drill/ore/head_creative","particle":"create_tectonic:block/drill/ore/head_creative"}}
+{
+    "loader": "neoforge:obj",
+    "model": "create_tectonic:models/block/drill/ore/obj/head.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "head": "create_tectonic:block/drill/ore/head_creative",
+        "particle": "create_tectonic:block/drill/ore/head_creative"
+    }
+}

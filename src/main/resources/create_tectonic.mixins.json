@@ -1,1 +1,9 @@
-{"required":true,"minVersion":"0.8","package":"com.lycoris.tectonic.mixin","compatibilityLevel":"JAVA_21","mixins":["CartographyTableMenuMixin","ContraptionDropMixin","PlayerAttackMixin"],"client":["client.CreativeScreenAccessor","client.CreativeScreenMixin","client.GuiAccessor","client.ItemInHandRendererMixin","client.PlayerRendererMixin"],"injectors":{"defaultRequire":1}}
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "com.lycoris.tectonic.mixin",
+    "compatibilityLevel": "JAVA_21",
+    "mixins": ["CartographyTableMenuMixin", "ContraptionDropMixin", "PlayerAttackMixin"],
+    "client": ["client.CreativeScreenAccessor", "client.CreativeScreenMixin", "client.GuiAccessor", "client.ItemInHandRendererMixin", "client.PlayerRendererMixin"],
+    "injectors": {"defaultRequire": 1}
+}

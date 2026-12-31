@@ -1,1 +1,11 @@
-{"type":"minecraft:crafting_shaped","pattern":[" Q ","QBQ","NRN"],"key":{"Q":{"item":"minecraft:quartz"},"B":{"item":"minecraft:quartz_block"},"N":{"item":"minecraft:netherrack"},"R":{"item":"create_tectonic:reinforced_iron_sheet"}},"result":{"id":"create_tectonic:quartz_smithing_template","count":1}}
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [" Q ", "QBQ", "NRN"],
+    "key": {
+        "Q": {"item": "minecraft:quartz"},
+        "B": {"item": "minecraft:quartz_block"},
+        "N": {"item": "minecraft:netherrack"},
+        "R": {"item": "create_tectonic:reinforced_iron_sheet"}
+    },
+    "result": {"id": "create_tectonic:quartz_smithing_template", "count": 1}
+}

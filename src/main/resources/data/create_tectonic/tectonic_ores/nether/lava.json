@@ -1,1 +1,15 @@
-{"fluid":"minecraft:lava","mb_per_operation":1000,"spawn_weight":20,"cluster_size":12,"min_reserve":100000,"max_reserve":500000,"depletion_rate":1,"required_head":"brass","dimensions":["minecraft:the_nether"],"biome_bonuses":[{"biome":"minecraft:basalt_deltas","rarity":2.0,"reserve":1.25},{"biome":"minecraft:nether_wastes","rarity":1.25}]}
+{
+    "fluid": "minecraft:lava",
+    "mb_per_operation": 1000,
+    "spawn_weight": 20,
+    "cluster_size": 12,
+    "min_reserve": 100000,
+    "max_reserve": 500000,
+    "depletion_rate": 1,
+    "required_head": "brass",
+    "dimensions": ["minecraft:the_nether"],
+    "biome_bonuses": [
+        {"biome": "minecraft:basalt_deltas", "rarity": 2.0, "reserve": 1.25},
+        {"biome": "minecraft:nether_wastes", "rarity": 1.25}
+    ]
+}

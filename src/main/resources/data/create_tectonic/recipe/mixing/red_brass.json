@@ -1,1 +1,12 @@
-{"type":"create:mixing","heat_requirement":"heated","ingredients":[{"tag":"c:ingots/zinc"},{"item":"create_tectonic:phosphor"},{"tag":"c:ingots/brass"}],"results":[{"count":2,"id":"create_tectonic:red_brass"}]}
+{
+    "type": "create:mixing",
+    "heat_requirement": "heated",
+    "ingredients": [
+        {"tag": "c:ingots/zinc"},
+        {"item": "create_tectonic:phosphor"},
+        {"tag": "c:ingots/brass"}
+    ],
+    "results": [
+        {"count": 2, "id": "create_tectonic:red_brass"}
+    ]
+}

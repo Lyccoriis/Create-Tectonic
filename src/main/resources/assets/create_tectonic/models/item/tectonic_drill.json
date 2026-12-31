@@ -1,1 +1,69 @@
-{"parent":"create_tectonic:item/mechanical_drill_iron","overrides":[{"predicate":{"create_tectonic:drill_type":0.0},"model":"create_tectonic:item/mechanical_drill_iron"},{"predicate":{"create_tectonic:drill_type":1.0},"model":"create_tectonic:item/mechanical_drill_brass"},{"predicate":{"create_tectonic:drill_type":2.0},"model":"create_tectonic:item/mechanical_drill_diamond"},{"predicate":{"create_tectonic:drill_type":3.0},"model":"create_tectonic:item/mechanical_drill_netherite"},{"predicate":{"create_tectonic:drill_type":4.0},"model":"create_tectonic:item/mechanical_drill_iron_amethyst"},{"predicate":{"create_tectonic:drill_type":5.0},"model":"create_tectonic:item/mechanical_drill_brass_amethyst"},{"predicate":{"create_tectonic:drill_type":6.0},"model":"create_tectonic:item/mechanical_drill_diamond_amethyst"},{"predicate":{"create_tectonic:drill_type":7.0},"model":"create_tectonic:item/mechanical_drill_netherite_amethyst"},{"predicate":{"create_tectonic:drill_type":8.0},"model":"create_tectonic:item/mechanical_drill_iron_obsidian"},{"predicate":{"create_tectonic:drill_type":9.0},"model":"create_tectonic:item/mechanical_drill_brass_obsidian"},{"predicate":{"create_tectonic:drill_type":10.0},"model":"create_tectonic:item/mechanical_drill_diamond_obsidian"},{"predicate":{"create_tectonic:drill_type":11.0},"model":"create_tectonic:item/mechanical_drill_netherite_obsidian"},{"predicate":{"create_tectonic:drill_type":12.0},"model":"create_tectonic:item/mechanical_drill_iron_quartz"},{"predicate":{"create_tectonic:drill_type":13.0},"model":"create_tectonic:item/mechanical_drill_brass_quartz"},{"predicate":{"create_tectonic:drill_type":14.0},"model":"create_tectonic:item/mechanical_drill_diamond_quartz"},{"predicate":{"create_tectonic:drill_type":15.0},"model":"create_tectonic:item/mechanical_drill_netherite_quartz"}]}
+{
+    "parent": "create_tectonic:item/mechanical_drill_iron",
+    "overrides": [
+        {
+            "predicate": {"create_tectonic:drill_type": 0.0},
+            "model": "create_tectonic:item/mechanical_drill_iron"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 1.0},
+            "model": "create_tectonic:item/mechanical_drill_brass"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 2.0},
+            "model": "create_tectonic:item/mechanical_drill_diamond"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 3.0},
+            "model": "create_tectonic:item/mechanical_drill_netherite"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 4.0},
+            "model": "create_tectonic:item/mechanical_drill_iron_amethyst"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 5.0},
+            "model": "create_tectonic:item/mechanical_drill_brass_amethyst"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 6.0},
+            "model": "create_tectonic:item/mechanical_drill_diamond_amethyst"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 7.0},
+            "model": "create_tectonic:item/mechanical_drill_netherite_amethyst"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 8.0},
+            "model": "create_tectonic:item/mechanical_drill_iron_obsidian"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 9.0},
+            "model": "create_tectonic:item/mechanical_drill_brass_obsidian"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 10.0},
+            "model": "create_tectonic:item/mechanical_drill_diamond_obsidian"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 11.0},
+            "model": "create_tectonic:item/mechanical_drill_netherite_obsidian"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 12.0},
+            "model": "create_tectonic:item/mechanical_drill_iron_quartz"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 13.0},
+            "model": "create_tectonic:item/mechanical_drill_brass_quartz"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 14.0},
+            "model": "create_tectonic:item/mechanical_drill_diamond_quartz"
+        },
+        {
+            "predicate": {"create_tectonic:drill_type": 15.0},
+            "model": "create_tectonic:item/mechanical_drill_netherite_quartz"
+        }
+    ]
+}

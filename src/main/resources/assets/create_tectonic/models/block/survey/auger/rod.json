@@ -1,1 +1,11 @@
-{"loader":"neoforge:obj","model":"create_tectonic:models/block/survey/auger/obj/rod.obj","flip_v":true,"automatic_culling":false,"render_type":"minecraft:cutout","textures":{"machine":"create_tectonic:block/survey/auger/machine_atlas","particle":"create_tectonic:block/survey/auger/machine_atlas"}}
+{
+    "loader": "neoforge:obj",
+    "model": "create_tectonic:models/block/survey/auger/obj/rod.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "machine": "create_tectonic:block/survey/auger/machine_atlas",
+        "particle": "create_tectonic:block/survey/auger/machine_atlas"
+    }
+}

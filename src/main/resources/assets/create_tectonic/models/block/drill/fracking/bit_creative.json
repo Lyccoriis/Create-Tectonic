@@ -1,1 +1,11 @@
-{"loader":"neoforge:obj","model":"create_tectonic:models/block/drill/fracking/obj/bit.obj","flip_v":true,"automatic_culling":false,"render_type":"minecraft:cutout","textures":{"bit":"create_tectonic:block/drill/fracking/bit_creative_atlas","particle":"create_tectonic:block/drill/fracking/bit_creative_atlas"}}
+{
+    "loader": "neoforge:obj",
+    "model": "create_tectonic:models/block/drill/fracking/obj/bit.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "bit": "create_tectonic:block/drill/fracking/bit_creative_atlas",
+        "particle": "create_tectonic:block/drill/fracking/bit_creative_atlas"
+    }
+}

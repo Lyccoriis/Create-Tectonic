@@ -1,1 +1,85 @@
-{"drill_working":{"subtitle":"subtitles.create_tectonic.drill_working","sounds":[{"name":"create_tectonic:drill/working","stream":false,"pitch":0.97},{"name":"create_tectonic:drill/working","stream":false},{"name":"create_tectonic:drill/working","stream":false,"pitch":1.03}]},"ore_drill_carriage":{"subtitle":"subtitles.create_tectonic.ore_drill_carriage","sounds":[{"name":"create_tectonic:machine/carriage_move","volume":0.22,"attenuation_distance":12,"pitch":0.95},{"name":"create_tectonic:machine/carriage_move","volume":0.22,"attenuation_distance":12},{"name":"create_tectonic:machine/carriage_move","volume":0.22,"attenuation_distance":12,"pitch":1.05},{"name":"create_tectonic:machine/carriage_move_2","volume":0.22,"attenuation_distance":12,"pitch":0.95},{"name":"create_tectonic:machine/carriage_move_2","volume":0.22,"attenuation_distance":12},{"name":"create_tectonic:machine/carriage_move_2","volume":0.22,"attenuation_distance":12,"pitch":1.05},{"name":"create_tectonic:machine/carriage_move_3","volume":0.22,"attenuation_distance":12,"pitch":0.95},{"name":"create_tectonic:machine/carriage_move_3","volume":0.22,"attenuation_distance":12},{"name":"create_tectonic:machine/carriage_move_3","volume":0.22,"attenuation_distance":12,"pitch":1.05}]},"ore_drill_stones":{"subtitle":"subtitles.create_tectonic.ore_drill_stones","sounds":[{"name":"create_tectonic:machine/stones_fall","volume":0.5,"attenuation_distance":12,"pitch":0.92},{"name":"create_tectonic:machine/stones_fall","volume":0.5,"attenuation_distance":12},{"name":"create_tectonic:machine/stones_fall","volume":0.5,"attenuation_distance":12,"pitch":1.08},{"name":"create_tectonic:machine/stones_fall_2","volume":0.5,"attenuation_distance":12,"pitch":0.92},{"name":"create_tectonic:machine/stones_fall_2","volume":0.5,"attenuation_distance":12},{"name":"create_tectonic:machine/stones_fall_2","volume":0.5,"attenuation_distance":12,"pitch":1.08},{"name":"create_tectonic:machine/stones_fall_3","volume":0.5,"attenuation_distance":12,"pitch":0.92},{"name":"create_tectonic:machine/stones_fall_3","volume":0.5,"attenuation_distance":12},{"name":"create_tectonic:machine/stones_fall_3","volume":0.5,"attenuation_distance":12,"pitch":1.08}]},"drill_spin_down":{"subtitle":"subtitles.create_tectonic.drill_spin_down","sounds":[{"name":"create_tectonic:machine/spin_down","volume":0.4,"attenuation_distance":16,"pitch":0.92},{"name":"create_tectonic:machine/spin_down","volume":0.4,"attenuation_distance":16},{"name":"create_tectonic:machine/spin_down","volume":0.4,"attenuation_distance":16,"pitch":1.08},{"name":"create_tectonic:machine/spin_down_2","volume":0.4,"attenuation_distance":16,"pitch":0.92},{"name":"create_tectonic:machine/spin_down_2","volume":0.4,"attenuation_distance":16},{"name":"create_tectonic:machine/spin_down_2","volume":0.4,"attenuation_distance":16,"pitch":1.08}]},"drill_fluid":{"subtitle":"subtitles.create_tectonic.drill_fluid","sounds":[{"name":"create_tectonic:machine/fluid_flow_1","volume":0.8,"attenuation_distance":10,"pitch":0.94},{"name":"create_tectonic:machine/fluid_flow_1","volume":0.8,"attenuation_distance":10},{"name":"create_tectonic:machine/fluid_flow_1","volume":0.8,"attenuation_distance":10,"pitch":1.06},{"name":"create_tectonic:machine/fluid_flow_2","volume":0.8,"attenuation_distance":10,"pitch":0.94},{"name":"create_tectonic:machine/fluid_flow_2","volume":0.8,"attenuation_distance":10},{"name":"create_tectonic:machine/fluid_flow_2","volume":0.8,"attenuation_distance":10,"pitch":1.06},{"name":"create_tectonic:machine/fluid_flow_3","volume":0.8,"attenuation_distance":10,"pitch":0.94},{"name":"create_tectonic:machine/fluid_flow_3","volume":0.8,"attenuation_distance":10},{"name":"create_tectonic:machine/fluid_flow_3","volume":0.8,"attenuation_distance":10,"pitch":1.06}]},"portable_burner":{"subtitle":"subtitles.create_tectonic.portable_burner","sounds":[{"name":"create_tectonic:machine/burner","volume":0.7,"attenuation_distance":10,"pitch":0.96},{"name":"create_tectonic:machine/burner","volume":0.7,"attenuation_distance":10},{"name":"create_tectonic:machine/burner","volume":0.7,"attenuation_distance":10,"pitch":1.04},{"name":"create_tectonic:machine/burner_2","volume":0.7,"attenuation_distance":10,"pitch":0.96},{"name":"create_tectonic:machine/burner_2","volume":0.7,"attenuation_distance":10},{"name":"create_tectonic:machine/burner_2","volume":0.7,"attenuation_distance":10,"pitch":1.04},{"name":"create_tectonic:machine/burner_3","volume":0.7,"attenuation_distance":10,"pitch":0.96},{"name":"create_tectonic:machine/burner_3","volume":0.7,"attenuation_distance":10},{"name":"create_tectonic:machine/burner_3","volume":0.7,"attenuation_distance":10,"pitch":1.04}]},"head_swap":{"subtitle":"subtitles.create_tectonic.head_swap","sounds":[{"name":"create_tectonic:machine/head_swap","volume":0.5,"attenuation_distance":8,"pitch":0.92},{"name":"create_tectonic:machine/head_swap","volume":0.5,"attenuation_distance":8},{"name":"create_tectonic:machine/head_swap","volume":0.5,"attenuation_distance":8,"pitch":1.08}]}}
+{
+    "drill_working": {
+        "subtitle": "subtitles.create_tectonic.drill_working",
+        "sounds": [
+            {"name": "create_tectonic:drill/working", "stream": false, "pitch": 0.97},
+            {"name": "create_tectonic:drill/working", "stream": false},
+            {"name": "create_tectonic:drill/working", "stream": false, "pitch": 1.03}
+        ]
+    },
+    "ore_drill_carriage": {
+        "subtitle": "subtitles.create_tectonic.ore_drill_carriage",
+        "sounds": [
+            {"name": "create_tectonic:machine/carriage_move", "volume": 0.22, "attenuation_distance": 12, "pitch": 0.95},
+            {"name": "create_tectonic:machine/carriage_move", "volume": 0.22, "attenuation_distance": 12},
+            {"name": "create_tectonic:machine/carriage_move", "volume": 0.22, "attenuation_distance": 12, "pitch": 1.05},
+            {"name": "create_tectonic:machine/carriage_move_2", "volume": 0.22, "attenuation_distance": 12, "pitch": 0.95},
+            {"name": "create_tectonic:machine/carriage_move_2", "volume": 0.22, "attenuation_distance": 12},
+            {"name": "create_tectonic:machine/carriage_move_2", "volume": 0.22, "attenuation_distance": 12, "pitch": 1.05},
+            {"name": "create_tectonic:machine/carriage_move_3", "volume": 0.22, "attenuation_distance": 12, "pitch": 0.95},
+            {"name": "create_tectonic:machine/carriage_move_3", "volume": 0.22, "attenuation_distance": 12},
+            {"name": "create_tectonic:machine/carriage_move_3", "volume": 0.22, "attenuation_distance": 12, "pitch": 1.05}
+        ]
+    },
+    "ore_drill_stones": {
+        "subtitle": "subtitles.create_tectonic.ore_drill_stones",
+        "sounds": [
+            {"name": "create_tectonic:machine/stones_fall", "volume": 0.5, "attenuation_distance": 12, "pitch": 0.92},
+            {"name": "create_tectonic:machine/stones_fall", "volume": 0.5, "attenuation_distance": 12},
+            {"name": "create_tectonic:machine/stones_fall", "volume": 0.5, "attenuation_distance": 12, "pitch": 1.08},
+            {"name": "create_tectonic:machine/stones_fall_2", "volume": 0.5, "attenuation_distance": 12, "pitch": 0.92},
+            {"name": "create_tectonic:machine/stones_fall_2", "volume": 0.5, "attenuation_distance": 12},
+            {"name": "create_tectonic:machine/stones_fall_2", "volume": 0.5, "attenuation_distance": 12, "pitch": 1.08},
+            {"name": "create_tectonic:machine/stones_fall_3", "volume": 0.5, "attenuation_distance": 12, "pitch": 0.92},
+            {"name": "create_tectonic:machine/stones_fall_3", "volume": 0.5, "attenuation_distance": 12},
+            {"name": "create_tectonic:machine/stones_fall_3", "volume": 0.5, "attenuation_distance": 12, "pitch": 1.08}
+        ]
+    },
+    "drill_spin_down": {
+        "subtitle": "subtitles.create_tectonic.drill_spin_down",
+        "sounds": [
+            {"name": "create_tectonic:machine/spin_down", "volume": 0.4, "attenuation_distance": 16, "pitch": 0.92},
+            {"name": "create_tectonic:machine/spin_down", "volume": 0.4, "attenuation_distance": 16},
+            {"name": "create_tectonic:machine/spin_down", "volume": 0.4, "attenuation_distance": 16, "pitch": 1.08},
+            {"name": "create_tectonic:machine/spin_down_2", "volume": 0.4, "attenuation_distance": 16, "pitch": 0.92},
+            {"name": "create_tectonic:machine/spin_down_2", "volume": 0.4, "attenuation_distance": 16},
+            {"name": "create_tectonic:machine/spin_down_2", "volume": 0.4, "attenuation_distance": 16, "pitch": 1.08}
+        ]
+    },
+    "drill_fluid": {
+        "subtitle": "subtitles.create_tectonic.drill_fluid",
+        "sounds": [
+            {"name": "create_tectonic:machine/fluid_flow_1", "volume": 0.8, "attenuation_distance": 10, "pitch": 0.94},
+            {"name": "create_tectonic:machine/fluid_flow_1", "volume": 0.8, "attenuation_distance": 10},
+            {"name": "create_tectonic:machine/fluid_flow_1", "volume": 0.8, "attenuation_distance": 10, "pitch": 1.06},
+            {"name": "create_tectonic:machine/fluid_flow_2", "volume": 0.8, "attenuation_distance": 10, "pitch": 0.94},
+            {"name": "create_tectonic:machine/fluid_flow_2", "volume": 0.8, "attenuation_distance": 10},
+            {"name": "create_tectonic:machine/fluid_flow_2", "volume": 0.8, "attenuation_distance": 10, "pitch": 1.06},
+            {"name": "create_tectonic:machine/fluid_flow_3", "volume": 0.8, "attenuation_distance": 10, "pitch": 0.94},
+            {"name": "create_tectonic:machine/fluid_flow_3", "volume": 0.8, "attenuation_distance": 10},
+            {"name": "create_tectonic:machine/fluid_flow_3", "volume": 0.8, "attenuation_distance": 10, "pitch": 1.06}
+        ]
+    },
+    "portable_burner": {
+        "subtitle": "subtitles.create_tectonic.portable_burner",
+        "sounds": [
+            {"name": "create_tectonic:machine/burner", "volume": 0.7, "attenuation_distance": 10, "pitch": 0.96},
+            {"name": "create_tectonic:machine/burner", "volume": 0.7, "attenuation_distance": 10},
+            {"name": "create_tectonic:machine/burner", "volume": 0.7, "attenuation_distance": 10, "pitch": 1.04},
+            {"name": "create_tectonic:machine/burner_2", "volume": 0.7, "attenuation_distance": 10, "pitch": 0.96},
+            {"name": "create_tectonic:machine/burner_2", "volume": 0.7, "attenuation_distance": 10},
+            {"name": "create_tectonic:machine/burner_2", "volume": 0.7, "attenuation_distance": 10, "pitch": 1.04},
+            {"name": "create_tectonic:machine/burner_3", "volume": 0.7, "attenuation_distance": 10, "pitch": 0.96},
+            {"name": "create_tectonic:machine/burner_3", "volume": 0.7, "attenuation_distance": 10},
+            {"name": "create_tectonic:machine/burner_3", "volume": 0.7, "attenuation_distance": 10, "pitch": 1.04}
+        ]
+    },
+    "head_swap": {
+        "subtitle": "subtitles.create_tectonic.head_swap",
+        "sounds": [
+            {"name": "create_tectonic:machine/head_swap", "volume": 0.5, "attenuation_distance": 8, "pitch": 0.92},
+            {"name": "create_tectonic:machine/head_swap", "volume": 0.5, "attenuation_distance": 8},
+            {"name": "create_tectonic:machine/head_swap", "volume": 0.5, "attenuation_distance": 8, "pitch": 1.08}
+        ]
+    }
+}

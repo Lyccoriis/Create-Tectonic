@@ -1,1 +1,19 @@
-{"type":"minecraft:block","pools":[{"bonus_rolls":0.0,"entries":[{"type":"minecraft:item","functions":[{"function":"minecraft:copy_components","source":"block_entity","include":["create_tectonic:head_type"]}],"name":"create_tectonic:tectonic_drill"}],"rolls":1.0}],"random_sequence":"create_tectonic:blocks/tectonic_drill"}
+{
+    "type": "minecraft:block",
+    "pools": [
+        {
+            "bonus_rolls": 0.0,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "functions": [
+                        {"function": "minecraft:copy_components", "source": "block_entity", "include": ["create_tectonic:head_type"]}
+                    ],
+                    "name": "create_tectonic:tectonic_drill"
+                }
+            ],
+            "rolls": 1.0
+        }
+    ],
+    "random_sequence": "create_tectonic:blocks/tectonic_drill"
+}

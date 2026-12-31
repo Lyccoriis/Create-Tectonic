@@ -1,1 +1,20 @@
-{"values":["#c:stones","#c:cobblestones","#c:gravels","#c:sandstone/blocks","#c:sandstone/red_blocks","#minecraft:base_stone_overworld","#minecraft:base_stone_nether","#minecraft:terracotta","minecraft:calcite","create:asurine","create:crimsite","create:limestone","create:ochrum","create:scorchia","create:scoria","create:veridium"]}
+{
+    "values": [
+        "#c:stones",
+        "#c:cobblestones",
+        "#c:gravels",
+        "#c:sandstone/blocks",
+        "#c:sandstone/red_blocks",
+        "#minecraft:base_stone_overworld",
+        "#minecraft:base_stone_nether",
+        "#minecraft:terracotta",
+        "minecraft:calcite",
+        "create:asurine",
+        "create:crimsite",
+        "create:limestone",
+        "create:ochrum",
+        "create:scorchia",
+        "create:scoria",
+        "create:veridium"
+    ]
+}

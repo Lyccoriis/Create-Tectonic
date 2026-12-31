@@ -1,1 +1,22 @@
-{"conditions":[{"type":"neoforge:mod_loaded","modid":"createdieselgenerators"}],"fluid":"createdieselgenerators:crude_oil","mb_per_operation":250,"spawn_weight":12,"cluster_size":6,"min_reserve":5000,"max_reserve":25000,"depletion_rate":1,"required_head":"brass","dimensions":["minecraft:overworld"],"biome_bonuses":[{"tag":"c:is_swamp","rarity":2.0},{"tag":"c:is_sandy","rarity":1.5,"reserve":1.25}],"biome_blacklist":[{"tag":"c:is_snowy"},{"tag":"c:is_mountain"}]}
+{
+    "conditions": [
+        {"type": "neoforge:mod_loaded", "modid": "createdieselgenerators"}
+    ],
+    "fluid": "createdieselgenerators:crude_oil",
+    "mb_per_operation": 250,
+    "spawn_weight": 12,
+    "cluster_size": 6,
+    "min_reserve": 5000,
+    "max_reserve": 25000,
+    "depletion_rate": 1,
+    "required_head": "brass",
+    "dimensions": ["minecraft:overworld"],
+    "biome_bonuses": [
+        {"tag": "c:is_swamp", "rarity": 2.0},
+        {"tag": "c:is_sandy", "rarity": 1.5, "reserve": 1.25}
+    ],
+    "biome_blacklist": [
+        {"tag": "c:is_snowy"},
+        {"tag": "c:is_mountain"}
+    ]
+}

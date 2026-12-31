@@ -1,1 +1,14 @@
-{"values":["create_tectonic:fracking_drill","create_tectonic:drill_structure","create_tectonic:ore_drill","create_tectonic:ore_drill_structure","create_tectonic:ore_drill_port","create_tectonic:survey_auger","create_tectonic:survey_auger_structure","create_tectonic:survey_auger_port","create_tectonic:portable_drill","create_tectonic:portable_drill_top"]}
+{
+    "values": [
+        "create_tectonic:fracking_drill",
+        "create_tectonic:drill_structure",
+        "create_tectonic:ore_drill",
+        "create_tectonic:ore_drill_structure",
+        "create_tectonic:ore_drill_port",
+        "create_tectonic:survey_auger",
+        "create_tectonic:survey_auger_structure",
+        "create_tectonic:survey_auger_port",
+        "create_tectonic:portable_drill",
+        "create_tectonic:portable_drill_top"
+    ]
+}

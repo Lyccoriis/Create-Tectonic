@@ -1,1 +1,22 @@
-{"item":"minecraft:raw_copper","spawn_weight":35,"cluster_size":12,"min_reserve":150,"max_reserve":70000,"depletion_rate":1,"required_head":"iron","dimensions":["minecraft:overworld"],"biome_bonuses":[{"tag":"c:is_mountain","rarity":2.0,"reserve":1.25},{"biome":"minecraft:dripstone_caves","rarity":2.0}],"junk_drops":[{"item":"minecraft:cobblestone","weight":30},{"item":"minecraft:gravel","weight":20},{"item":"minecraft:tuff","weight":15},{"item":"minecraft:stone","weight":5},{"item":"create:veridium","weight":30}],"name_prefixes":["deposit.create_tectonic.copper.cuprite","deposit.create_tectonic.copper.chalcopyrite","deposit.create_tectonic.copper.cupriferous","deposit.create_tectonic.copper.malachitic","deposit.create_tectonic.copper.tenorite"]}
+{
+    "item": "minecraft:raw_copper",
+    "spawn_weight": 35,
+    "cluster_size": 12,
+    "min_reserve": 150,
+    "max_reserve": 70000,
+    "depletion_rate": 1,
+    "required_head": "iron",
+    "dimensions": ["minecraft:overworld"],
+    "biome_bonuses": [
+        {"tag": "c:is_mountain", "rarity": 2.0, "reserve": 1.25},
+        {"biome": "minecraft:dripstone_caves", "rarity": 2.0}
+    ],
+    "junk_drops": [
+        {"item": "minecraft:cobblestone", "weight": 30},
+        {"item": "minecraft:gravel", "weight": 20},
+        {"item": "minecraft:tuff", "weight": 15},
+        {"item": "minecraft:stone", "weight": 5},
+        {"item": "create:veridium", "weight": 30}
+    ],
+    "name_prefixes": ["deposit.create_tectonic.copper.cuprite", "deposit.create_tectonic.copper.chalcopyrite", "deposit.create_tectonic.copper.cupriferous", "deposit.create_tectonic.copper.malachitic", "deposit.create_tectonic.copper.tenorite"]
+}

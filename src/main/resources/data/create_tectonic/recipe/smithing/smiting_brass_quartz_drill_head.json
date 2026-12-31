@@ -1,1 +1,7 @@
-{"type":"minecraft:smithing_transform","template":{"item":"create_tectonic:quartz_smithing_template"},"base":{"item":"create_tectonic:head_brass"},"addition":{"item":"minecraft:quartz_block"},"result":{"id":"create_tectonic:head_brass_quartz"}}
+{
+    "type": "minecraft:smithing_transform",
+    "template": {"item": "create_tectonic:quartz_smithing_template"},
+    "base": {"item": "create_tectonic:head_brass"},
+    "addition": {"item": "minecraft:quartz_block"},
+    "result": {"id": "create_tectonic:head_brass_quartz"}
+}
