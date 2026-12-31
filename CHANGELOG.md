@@ -12,6 +12,7 @@
 - Connected drills drain the same fluid up to 16 blocks away.
 - A bound Red Brass Compass glints and names its target.
 - Ore files can be turned off with one line.
+- A server setting can leave chunks outside veins empty.
 
 ### Changed
 - The Geology Table is called the Research Table.

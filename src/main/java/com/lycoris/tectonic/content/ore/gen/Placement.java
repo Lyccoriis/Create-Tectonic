@@ -12,7 +12,7 @@ public record Placement(OreDefinition ore, long poolKey, boolean cluster, boolea
     }
 
     public String oreType() {
-        return ore == null ? "unknown" : ore.id().toString();
+        return ore == null ? "" : ore.id().toString();
     }
 
     public ChunkPos motherPos() {

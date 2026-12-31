@@ -27,6 +27,7 @@ public final class OreLayout {
     private static final long SALT_NOISE = 5;
     private static final long SALT_MOTHER_ORE = 6;
     private static final long SALT_BACKGROUND_ORE = 7;
+    private static final long SALT_BACKGROUND_PRESENCE = 8;
     private static final WorldAttached<OreLayout> BY_LEVEL =
             new WorldAttached<>(level -> new OreLayout((ServerLevel) level));
 
@@ -47,14 +48,15 @@ public final class OreLayout {
 
     private record Settings(OreTable table, double threshold, double amplitude, double scale,
                             double rarity, double size, double reserve, double dominance,
-                            int chunkMinOre, long salt) {
+                            int chunkMinOre, double backgroundChance, long salt) {
         static Settings read() {
             TServer.OreGen config = TConfigs.server().oreGen;
             return new Settings(OreTable.server(), config.motherThreshold.get(),
                     config.boundaryNoiseAmplitude.get(), config.boundaryNoiseScale.get(),
                     config.biomeRarityIntensity.get(), config.biomeSizeIntensity.get(),
                     config.biomeReserveIntensity.get(), config.biomeDominanceIntensity.get(),
-                    config.chunkMinOre.get(), config.layoutSalt.get());
+                    config.chunkMinOre.get(), config.backgroundOreChance.get(),
+                    config.layoutSalt.get());
         }
     }
 
@@ -185,6 +187,7 @@ public final class OreLayout {
 
     private Placement background(int cx, int cz) {
         long key = ChunkPos.asLong(cx, cz);
+        if (unit(hash(seed, key, SALT_BACKGROUND_PRESENCE)) >= settings.backgroundChance) return Placement.NONE;
         Pick pick = pick(BiomeFilter.biomeAt(level, cx, cz), key, SALT_BACKGROUND_ORE);
         if (pick == null) return Placement.NONE;
         return new Placement(pick.ore, key, false, false, -1f, 0f, settings.chunkMinOre);

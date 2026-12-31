@@ -73,7 +73,7 @@ public class ModCommands {
                                             ChunkPos mother = OreDeposits.getMotherPos(level, chunkPos);
 
                                             say(player, "info.chunk", chunkPos.toString());
-                                            say(player, "info.ore", oreType);
+                                            say(player, "info.ore", oreType.isEmpty() ? "none" : oreType);
                                             say(player, "info.role", Component.translatable(CHUNK_KEY + "role."
                                                     + (isMother ? "mother" : mother != null ? "satellite" : "background")));
                                             if (mother != null && !isMother) {

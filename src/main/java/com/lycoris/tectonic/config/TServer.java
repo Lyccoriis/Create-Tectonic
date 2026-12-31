@@ -158,6 +158,7 @@ public class TServer {
 
     public static class OreGen {
         public final ModConfigSpec.IntValue chunkMinOre;
+        public final ModConfigSpec.DoubleValue backgroundOreChance;
         public final ModConfigSpec.IntValue regrowthPercent;
         public final ModConfigSpec.IntValue regrowthDays;
         public final ModConfigSpec.DoubleValue motherThreshold;
@@ -185,6 +186,10 @@ public class TServer {
             chunkMinOre = builder
                     .comment("Reserve assigned to background chunks outside all clusters.")
                     .defineInRange("chunk_min_ore", 100, 1, 100_000);
+            backgroundOreChance = builder
+                    .comment("Chance from 0 to 1 that a chunk outside all clusters holds any ore.",
+                            "0 leaves every such chunk barren, 1 gives each of them ore.")
+                    .defineInRange("background_ore_chance", 1.0, 0.0, 1.0);
             regrowthPercent = builder
                     .comment("A drained vein grows back up to this percent of its full reserve. 0 turns regrowth off.")
                     .defineInRange("regrowth_percent", 10, 0, 100);

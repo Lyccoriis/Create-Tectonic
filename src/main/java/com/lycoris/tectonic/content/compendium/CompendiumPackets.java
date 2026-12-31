@@ -150,6 +150,7 @@ public final class CompendiumPackets {
         if (survey == null || !OreDeposits.isKnown(level, chunk)) return;
 
         Placement placement = OreDeposits.placement(level, chunk);
+        if (!placement.hasOre()) return;
         ChunkPos mother = placement.motherPos();
         if (mother == null) mother = chunk;
         String ore = placement.oreType();
