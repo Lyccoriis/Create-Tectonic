@@ -15,6 +15,7 @@
 ### Changed
 - The Geology Table is called the Research Table.
 - The Survey Auger costs a late game recipe.
+- Ore files set deposit names and translations can change them.
 
 ### Removed
 - Drill heads no longer jump into the Haversack on pickup.

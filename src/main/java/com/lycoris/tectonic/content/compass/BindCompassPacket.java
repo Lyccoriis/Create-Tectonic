@@ -38,7 +38,7 @@ public record BindCompassPacket(int chunkX, int chunkZ, String dimension) implem
         if (!(menu.book().isKnown(dimension, packet.chunkX(), packet.chunkZ())
                 || menu.book().sampleAt(packet.dimension(), packet.chunkX(), packet.chunkZ()) != null
                 || menu.book().claim(new BookKey(dimension, packet.chunkX(), packet.chunkZ())) != null)) return;
-        String name = menu.book().veinName(packet.dimension(), packet.chunkX(), packet.chunkZ());
+        Component name = menu.book().veinName(packet.dimension(), packet.chunkX(), packet.chunkZ());
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
             if (stack.getItem() instanceof RedBrassCompassItem) {

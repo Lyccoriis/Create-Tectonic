@@ -12,6 +12,8 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
@@ -99,11 +101,11 @@ public class ModDataComponents {
                             .networkSynchronized(ByteBufCodecs.STRING_UTF8)
                             .build());
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> COMPASS_TARGET_NAME =
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Component>> COMPASS_TARGET_NAME =
             DATA_COMPONENTS.register("compass_target_name", () ->
-                    DataComponentType.<String>builder()
-                            .persistent(Codec.STRING)
-                            .networkSynchronized(ByteBufCodecs.stringUtf8(256))
+                    DataComponentType.<Component>builder()
+                            .persistent(ComponentSerialization.CODEC)
+                            .networkSynchronized(ComponentSerialization.STREAM_CODEC)
                             .build());
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<PickReading>> PICK_READING =

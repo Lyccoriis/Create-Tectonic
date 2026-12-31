@@ -23,11 +23,11 @@ public class SurveyChunkDataStorage extends SavedData {
 
     private final Map<Long, ChunkSurveyEntry> entries = new HashMap<>();
 
-    public record ChunkSurveyEntry(String biome, String dimension, String veinName, long timestamp) {}
+    public record ChunkSurveyEntry(String biome, String dimension, long timestamp) {}
 
-    public void write(int cx, int cz, String biome, String dimension, String veinName, long timestamp) {
+    public void write(int cx, int cz, String biome, String dimension, long timestamp) {
         long key = ChunkPos.asLong(cx, cz);
-        entries.put(key, new ChunkSurveyEntry(biome, dimension, veinName, timestamp));
+        entries.put(key, new ChunkSurveyEntry(biome, dimension, timestamp));
         setDirty();
     }
 
@@ -61,7 +61,6 @@ public class SurveyChunkDataStorage extends SavedData {
             storage.entries.put(packed, new ChunkSurveyEntry(
                     entry.getString("biome"),
                     entry.getString("dimension"),
-                    entry.getString("vein_name"),
                     entry.getLong("timestamp")
             ));
         }
@@ -76,7 +75,6 @@ public class SurveyChunkDataStorage extends SavedData {
             CompoundTag entryTag = new CompoundTag();
             entryTag.putString("biome", entry.biome);
             entryTag.putString("dimension", entry.dimension);
-            entryTag.putString("vein_name", entry.veinName);
             entryTag.putLong("timestamp", entry.timestamp);
             data.put(String.valueOf(key), entryTag);
         });

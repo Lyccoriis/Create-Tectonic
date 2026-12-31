@@ -3,9 +3,11 @@ package com.lycoris.tectonic.content.compendium.book;
 import com.lycoris.tectonic.config.TConfigs;
 import com.lycoris.tectonic.content.drill.DrillStatus;
 import com.lycoris.tectonic.content.ore.gen.ReserveSavedData;
+import com.lycoris.tectonic.content.ore.names.VeinNameGenerator;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
@@ -130,14 +132,18 @@ public class CompendiumBook extends SavedData {
         return null;
     }
 
-    public String veinName(String dimension, int x, int z) {
+    @Nullable
+    public Component veinName(String dimension, int x, int z) {
         List<CompoundTag> found = samples.values().stream()
                 .filter(sample -> sample.getInt("chunk_x") == x && sample.getInt("chunk_z") == z
                         && sample.getString("dimension").equals(dimension))
                 .sorted(Comparator.comparingLong((CompoundTag sample) -> sample.getLong("day_collected")).reversed())
                 .toList();
-        return found.stream().map(sample -> sample.getString("custom_name")).filter(name -> !name.isEmpty())
-                .findFirst().orElseGet(() -> found.isEmpty() ? "" : found.getFirst().getString("vein_name"));
+        for (CompoundTag sample : found) {
+            String custom = sample.getString("custom_name");
+            if (!custom.isEmpty()) return Component.literal(custom);
+        }
+        return found.isEmpty() ? null : VeinNameGenerator.ofSample(found.getFirst());
     }
 
     public boolean canArchive(CompoundTag incoming) {
@@ -150,7 +156,7 @@ public class CompendiumBook extends SavedData {
         if (old == null) return add(incoming);
         CompoundTag updated = incoming.copy();
         updated.putInt("id", old.getInt("id"));
-        for (String kept : List.of("vein_name", "custom_name", "notes")) {
+        for (String kept : List.of("custom_name", "notes")) {
             if (old.contains(kept)) updated.putString(kept, old.getString(kept));
         }
         updated.putBoolean("identified", incoming.getBoolean("identified") || old.getBoolean("identified"));

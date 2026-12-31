@@ -18,7 +18,8 @@ public record OreDefinition(OreOutput output, int spawnWeight, int clusterSize,
                             List<ResourceLocation> dimensions,
                             List<BiomeBonus> biomeBonuses,
                             List<BiomeFilter> biomeBlacklist,
-                            List<JunkDrop> junkDrops) {
+                            List<JunkDrop> junkDrops,
+                            List<String> namePrefixes) {
     private static final ResourceLocation OVERWORLD = ResourceLocation.withDefaultNamespace("overworld");
     private static final ResourceLocation NETHER = ResourceLocation.withDefaultNamespace("the_nether");
     private static final int MAX_LIST_SIZE = 256;
@@ -36,6 +37,7 @@ public record OreDefinition(OreOutput output, int spawnWeight, int clusterSize,
         biomeBonuses = biomeBonuses != null ? List.copyOf(biomeBonuses) : List.of();
         biomeBlacklist = biomeBlacklist != null ? List.copyOf(biomeBlacklist) : List.of();
         junkDrops = junkDrops != null ? List.copyOf(junkDrops) : List.of();
+        namePrefixes = namePrefixes != null ? List.copyOf(namePrefixes) : List.of();
     }
 
     public ResourceLocation id() {
@@ -102,6 +104,7 @@ public record OreDefinition(OreOutput output, int spawnWeight, int clusterSize,
             b.writeUtf(drop.item());
             b.writeVarInt(drop.weight());
         });
+        writeList(buf, def.namePrefixes, FriendlyByteBuf::writeUtf);
     }
 
     private static OreDefinition decode(RegistryFriendlyByteBuf buf) {
@@ -131,7 +134,8 @@ public record OreDefinition(OreOutput output, int spawnWeight, int clusterSize,
         });
         List<JunkDrop> drops = readList(buf, b -> new JunkDrop(b.readUtf(), b.readVarInt()));
         return new OreDefinition(output, spawnWeight, clusterSize, minReserve, maxReserve,
-                depletionRate, head, dimensions, bonuses, blacklist, drops);
+                depletionRate, head, dimensions, bonuses, blacklist, drops,
+                readList(buf, FriendlyByteBuf::readUtf));
     }
 
     private static <T> void writeList(FriendlyByteBuf buf, List<T> list,

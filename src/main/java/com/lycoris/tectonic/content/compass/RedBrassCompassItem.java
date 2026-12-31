@@ -2,11 +2,14 @@ package com.lycoris.tectonic.content.compass;
 
 import com.lycoris.tectonic.config.TConfigs;
 import com.lycoris.tectonic.registry.ModDataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+
+import javax.annotation.Nullable;
 
 public class RedBrassCompassItem extends Item {
     public static final int RED_BRASS = 0;
@@ -32,10 +35,10 @@ public class RedBrassCompassItem extends Item {
         return isBound(stack) || super.isFoil(stack);
     }
 
-    public static void bindTo(ItemStack stack, int chunkX, int chunkZ, String dimension, String name) {
+    public static void bindTo(ItemStack stack, int chunkX, int chunkZ, String dimension, @Nullable Component name) {
         stack.set(ModDataComponents.COMPASS_TARGET.get(), ChunkPos.asLong(chunkX, chunkZ));
         stack.set(ModDataComponents.COMPASS_TARGET_DIM.get(), dimension);
-        if (name.isEmpty()) stack.remove(ModDataComponents.COMPASS_TARGET_NAME.get());
+        if (name == null) stack.remove(ModDataComponents.COMPASS_TARGET_NAME.get());
         else stack.set(ModDataComponents.COMPASS_TARGET_NAME.get(), name);
     }
 
@@ -55,8 +58,9 @@ public class RedBrassCompassItem extends Item {
         return new ChunkPos(packed).z;
     }
 
-    public static String getBoundName(ItemStack stack) {
-        return stack.getOrDefault(ModDataComponents.COMPASS_TARGET_NAME.get(), "");
+    @Nullable
+    public static Component getBoundName(ItemStack stack) {
+        return stack.get(ModDataComponents.COMPASS_TARGET_NAME.get());
     }
 
     public static String getBoundDimension(ItemStack stack) {

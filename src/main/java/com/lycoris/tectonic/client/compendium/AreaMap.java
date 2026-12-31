@@ -324,7 +324,7 @@ final class AreaMap {
         if (fact.ore().isEmpty()) return Lang.tr("map.tip.no_ore", x, z);
         BookData.Vein vein = screen.data().vein(new BookKey(view.dimension, fact.motherX(), fact.motherZ()));
         String name = vein != null ? vein.name()
-                : VeinNameGenerator.generate(fact.ore(), fact.motherX(), fact.motherZ());
+                : VeinNameGenerator.generate(fact.ore(), fact.motherX(), fact.motherZ()).getString();
         if (!screen.has(BookUpgrade.ASSAY_LEDGER)) return name;
         return Lang.tr("map.tip.vein", name, Math.round(fact.yieldChance() * 100));
     }

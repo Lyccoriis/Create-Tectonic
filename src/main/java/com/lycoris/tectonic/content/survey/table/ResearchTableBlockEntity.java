@@ -1,5 +1,6 @@
 package com.lycoris.tectonic.content.survey.table;
 
+import com.lycoris.tectonic.content.ore.names.VeinNameGenerator;
 import com.lycoris.tectonic.foundation.HandPlacement;
 import com.lycoris.tectonic.content.compendium.BookHolder;
 import com.lycoris.tectonic.content.compendium.BookSync;
@@ -266,8 +267,8 @@ public class ResearchTableBlockEntity extends SmartBlockEntity implements IHaveG
     }
 
     private static Component describe(CompoundTag sample) {
-        String name = sample.getString("custom_name").isEmpty()
-                ? sample.getString("vein_name") : sample.getString("custom_name");
+        Component name = sample.getString("custom_name").isEmpty()
+                ? VeinNameGenerator.ofSample(sample) : Component.literal(sample.getString("custom_name"));
         Grade grade = Grade.byName(sample.getString("grade"));
         if (grade == Grade.BARREN)
             return Component.translatable("message.create_tectonic.research_table.archived_barren", name)

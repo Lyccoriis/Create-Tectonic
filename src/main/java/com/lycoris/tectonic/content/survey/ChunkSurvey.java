@@ -4,7 +4,6 @@ import com.lycoris.tectonic.content.ore.Grade;
 import com.lycoris.tectonic.content.ore.OreDeposits;
 import com.lycoris.tectonic.content.ore.gen.Placement;
 import com.lycoris.tectonic.content.ore.gen.YieldCalculator;
-import com.lycoris.tectonic.content.ore.names.VeinNameGenerator;
 import com.lycoris.tectonic.content.survey.storage.ChunkMapColorSampler;
 import com.lycoris.tectonic.content.survey.storage.SurveyChunkDataStorage;
 import com.lycoris.tectonic.content.survey.storage.SurveyColorStorage;
@@ -34,8 +33,6 @@ public final class ChunkSurvey {
 
     public static SurveyResult survey(ServerLevel level, ChunkPos chunkPos) {
         SurveyResult result = look(level, chunkPos);
-        String veinName = VeinNameGenerator.generate(result.oreType(), chunkPos.x, chunkPos.z);
-
         SurveyColorStorage colors = SurveyColorStorage.get(level);
         if (level.getChunkSource().getChunkNow(chunkPos.x, chunkPos.z) != null
                 && colors.read(chunkPos.x, chunkPos.z) == null) {
@@ -44,7 +41,7 @@ public final class ChunkSurvey {
 
         SurveyChunkDataStorage.get(level).write(
                 chunkPos.x, chunkPos.z, result.biome(), result.dimension().location().toString(),
-                veinName, result.gameTime());
+                result.gameTime());
         return result;
     }
 }

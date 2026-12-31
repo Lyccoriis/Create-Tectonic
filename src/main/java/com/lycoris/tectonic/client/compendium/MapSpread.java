@@ -52,7 +52,7 @@ final class MapSpread {
         BookData.Vein vein = screen.data().vein(key);
         BookData.Claim claim = screen.data().claims.get(key);
         String name = vein != null ? vein.name()
-                : VeinNameGenerator.generate(fact.ore(), fact.motherX(), fact.motherZ());
+                : VeinNameGenerator.generate(fact.ore(), fact.motherX(), fact.motherZ()).getString();
         sheet.bold(sheet.cutBold(name, w - 10), x + 5, y + 5, Sheet.RED);
         if (screen.has(BookUpgrade.ASSAY_LEDGER)) {
             sheet.entry(x + 5, y + 17, w - 10, Lang.tr("map.yield_here"),

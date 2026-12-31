@@ -5,7 +5,6 @@ import com.lycoris.tectonic.content.ore.Grade;
 import com.lycoris.tectonic.content.ore.OreDeposits;
 import com.lycoris.tectonic.content.ore.gen.Placement;
 import com.lycoris.tectonic.content.ore.gen.YieldCalculator;
-import com.lycoris.tectonic.content.ore.names.VeinNameGenerator;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -28,10 +27,6 @@ final class SampleRefresh {
         Grade grade = Grade.of(placement);
         boolean bookmark = sample.contains("reserve_tier");
 
-        if (!ore.equals(sample.getString(sample.contains("ore_type") ? "ore_type" : "ore_type_prospected"))) {
-            ChunkPos named = bookmark && mother != null ? mother : chunk;
-            sample.putString("vein_name", VeinNameGenerator.generate(ore, named.x, named.z));
-        }
         if (sample.contains("ore_type_prospected")) sample.putString("ore_type_prospected", ore);
         if (sample.contains("grade")) sample.putString("grade", grade.name());
         if (sample.contains("yield"))

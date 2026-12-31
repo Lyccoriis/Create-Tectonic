@@ -45,7 +45,6 @@ public class RockSampleItem extends Item {
 
         tag.putString("ore_type_prospected", oreType);
         tag.putString("grade", grade.name());
-        tag.putString("vein_name", VeinNameGenerator.generate(oreType, pos.x, pos.z));
 
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         return stack;
@@ -54,7 +53,6 @@ public class RockSampleItem extends Item {
     public static void identify(ItemStack stack, SurveyResult result) {
         CompoundTag tag = getData(stack);
         tag.putBoolean("identified", true);
-        boolean oreChanged = !result.oreType().equals(tag.getString("ore_type_prospected"));
         tag.putString("ore_type", result.oreType());
         tag.putInt("reserve", result.reserve());
         tag.putString("grade", result.grade().name());
@@ -66,9 +64,6 @@ public class RockSampleItem extends Item {
             tag.remove("mother_chunk_x");
             tag.remove("mother_chunk_z");
         }
-
-        if (oreChanged || !tag.contains("vein_name"))
-            tag.putString("vein_name", VeinNameGenerator.generate(result.oreType(), result.chunk().x, result.chunk().z));
 
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
     }
@@ -100,14 +95,17 @@ public class RockSampleItem extends Item {
     public static boolean isIdentified(ItemStack stack)  { return getData(stack).getBoolean("identified"); }
     public static int getChunkX(ItemStack stack)          { return getData(stack).getInt("chunk_x"); }
     public static int getChunkZ(ItemStack stack)          { return getData(stack).getInt("chunk_z"); }
-    public static String getVeinName(ItemStack stack)     { return getData(stack).getString("vein_name"); }
     public static String getOreType(ItemStack stack)      { return getData(stack).getString("ore_type"); }
+
+    public static String oreOf(CompoundTag sample) {
+        return sample.getString(sample.contains("ore_type") ? "ore_type" : "ore_type_prospected");
+    }
 
     @Override
     public Component getName(ItemStack stack) {
         CompoundTag tag = getData(stack);
-        if (tag.getBoolean("identified") && !tag.getString("vein_name").isEmpty())
-            return Component.literal(tag.getString("vein_name")).withStyle(ChatFormatting.WHITE);
+        if (tag.getBoolean("identified"))
+            return VeinNameGenerator.ofSample(tag).withStyle(ChatFormatting.WHITE);
         return super.getName(stack);
     }
 

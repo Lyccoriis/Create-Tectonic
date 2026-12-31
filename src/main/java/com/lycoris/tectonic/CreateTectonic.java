@@ -10,7 +10,6 @@ import com.lycoris.tectonic.content.compendium.CartographyUpgradeHandler;
 import com.lycoris.tectonic.content.drill.DrillStructuralBlock;
 import com.lycoris.tectonic.content.portabledrill.PortableDrillBlockEntity;
 import com.lycoris.tectonic.content.drill.DrillCoreBlockEntity;
-import com.lycoris.tectonic.content.ore.names.OreNamesLoader;
 import com.lycoris.tectonic.content.survey.storage.SurveyColorStorage;
 import com.lycoris.tectonic.registry.ModBlockEntities;
 import com.lycoris.tectonic.registry.ModBlocks;
@@ -67,8 +66,6 @@ public class CreateTectonic {
         modEventBus.addListener(ModPackets::register);
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
         ModSounds.SOUND_EVENTS.register(modEventBus);
-
-        OreNamesLoader.load();
 
         NeoForge.EVENT_BUS.register(this);
         NeoForge.EVENT_BUS.register(new ModCommands());

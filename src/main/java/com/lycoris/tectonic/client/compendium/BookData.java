@@ -8,6 +8,7 @@ import com.lycoris.tectonic.content.compendium.book.DrillState;
 import com.lycoris.tectonic.content.drill.DrillStatus;
 import com.lycoris.tectonic.content.ore.Grade;
 import com.lycoris.tectonic.content.ore.names.VeinNameGenerator;
+import com.lycoris.tectonic.content.survey.sampling.RockSampleItem;
 import net.minecraft.nbt.CompoundTag;
 
 import javax.annotation.Nullable;
@@ -67,10 +68,6 @@ final class BookData {
         };
     }
 
-    static String oreOf(CompoundTag sample) {
-        return sample.getString(sample.contains("ore_type") ? "ore_type" : "ore_type_prospected");
-    }
-
     void rebuild(BookView view) {
         veins.clear();
         claims.clear();
@@ -123,16 +120,15 @@ final class BookData {
             if (noted.getString("notes").isEmpty() && !sample.getString("notes").isEmpty()) noted = sample;
         }
         CompoundTag newest = samples.getFirst();
-        String ore = oreOf(newest);
-        if (name.isEmpty()) name = newest.getString("vein_name");
-        if (name.isEmpty()) name = VeinNameGenerator.generate(ore, key.x(), key.z());
+        String ore = RockSampleItem.oreOf(newest);
+        if (name.isEmpty()) name = VeinNameGenerator.ofSample(newest).getString();
         return new Vein(key, ore, name, newest.getString("biome"), best, yield, reserve, readings, samples, noted);
     }
 
     private Claim claim(BookClaim claim, List<BookDrill> drills) {
         Vein vein = veins.get(claim.key());
         String name = vein != null ? vein.name
-                : VeinNameGenerator.generate(claim.ore(), claim.motherX(), claim.motherZ());
+                : VeinNameGenerator.generate(claim.ore(), claim.motherX(), claim.motherZ()).getString();
         double perHour = 0;
         BookDrill bad = null;
         for (BookDrill drill : drills) {

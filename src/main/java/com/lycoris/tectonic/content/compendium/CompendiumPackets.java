@@ -11,7 +11,6 @@ import com.lycoris.tectonic.config.TConfigs;
 import com.lycoris.tectonic.content.ore.OreDeposits;
 import com.lycoris.tectonic.content.ore.gen.Placement;
 import com.lycoris.tectonic.content.ore.gen.YieldCalculator;
-import com.lycoris.tectonic.content.ore.names.VeinNameGenerator;
 import com.lycoris.tectonic.content.survey.storage.SurveyChunkDataStorage;
 import com.lycoris.tectonic.content.survey.storage.SurveyColorStorage;
 import com.lycoris.tectonic.foundation.PacketGuards;
@@ -169,7 +168,6 @@ public final class CompendiumPackets {
         if (day > 0) entry.putLong("day_collected", day);
         entry.putInt("mother_chunk_x", mother.x);
         entry.putInt("mother_chunk_z", mother.z);
-        entry.putString("vein_name", VeinNameGenerator.generate(ore, mother.x, mother.z));
         entry.putString("custom_name", "");
         entry.putString("notes", "");
 

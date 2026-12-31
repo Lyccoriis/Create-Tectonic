@@ -156,9 +156,14 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
             }
         }
 
+        List<String> namePrefixes = new ArrayList<>();
+        if (obj.has("name_prefixes")) {
+            for (JsonElement n : obj.getAsJsonArray("name_prefixes")) namePrefixes.add(n.getAsString());
+        }
+
         return new OreDefinition(output, spawnWeight, clusterSize,
                 minReserve, maxReserve, depletionRate,
-                requiredHead, dimensions, bonuses, blacklist, junkDrops);
+                requiredHead, dimensions, bonuses, blacklist, junkDrops, namePrefixes);
     }
 
     private static OreDefinition.BiomeBonus parseBonus(JsonObject bo, ResourceLocation fileId) {

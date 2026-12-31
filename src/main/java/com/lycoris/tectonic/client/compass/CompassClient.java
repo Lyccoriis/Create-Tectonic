@@ -54,8 +54,8 @@ public final class CompassClient {
         int alpha = Math.min(255, gui.getToolHighlightTimer() * 256 / 10);
         if (alpha <= 0 || !(stack.getItem() instanceof RedBrassCompassItem)
                 || !RedBrassCompassItem.isBound(stack)) return;
-        String name = RedBrassCompassItem.getBoundName(stack);
-        Component line = name.isEmpty()
+        Component name = RedBrassCompassItem.getBoundName(stack);
+        Component line = name == null
                 ? Component.translatable("hud.create_tectonic.compass_bound_chunk",
                         RedBrassCompassItem.getBoundChunkX(stack), RedBrassCompassItem.getBoundChunkZ(stack))
                 : Component.translatable("hud.create_tectonic.compass_bound_name", name);
