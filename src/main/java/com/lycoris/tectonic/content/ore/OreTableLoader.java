@@ -45,6 +45,11 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
 
             JsonObject obj = element.getAsJsonObject();
 
+            if (obj.has("enabled") && !obj.get("enabled").getAsBoolean()) {
+                CreateTectonic.LOGGER.debug("[Tectonic] Skipping {} (disabled)", id);
+                continue;
+            }
+
             if (!conditionsMet(obj, id)) {
                 CreateTectonic.LOGGER.debug("[Tectonic] Skipping {} (conditions not met)", id);
                 continue;

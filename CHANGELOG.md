@@ -11,6 +11,7 @@
 - Drills fold by head type in the creative tab.
 - Connected drills drain the same fluid up to 16 blocks away.
 - A bound Red Brass Compass glints and names its target.
+- Ore files can be turned off with one line.
 
 ### Changed
 - The Geology Table is called the Research Table.
