@@ -5,6 +5,8 @@
 ### Bug Fixes
 - Creative players breaking a Research Table get no drop.
 - The Haversack stays shut inside the creative list.
+- One broken ore file no longer breaks a datapack reload.
+- Ore files with unknown items or tiers are skipped.
 
 ### Added
 - Create Tectonic has its own creative tab with named sections.
@@ -19,6 +21,7 @@
 - The Geology Table is called the Research Table.
 - The Survey Auger costs a late game recipe.
 - Ore files set deposit names and translations can change them.
+- Ore files take every NeoForge load condition.
 
 ### Removed
 - Drill heads no longer jump into the Haversack on pickup.

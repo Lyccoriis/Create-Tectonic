@@ -6,6 +6,8 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.lycoris.tectonic.CreateTectonic;
 import com.lycoris.tectonic.content.head.HeadTier;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
@@ -24,6 +26,11 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
     public static final List<String> CONDITION_KEYS = List.of(ConditionalOps.DEFAULT_CONDITIONS_KEY, "conditions");
 
     private static final Gson GSON = new Gson();
+    private static final int MAX_CLUSTER_SIZE = 64;
+    private static final Set<String> ORE_KEYS = Set.of("enabled", "conditions", ConditionalOps.DEFAULT_CONDITIONS_KEY,
+            "item", "fluid", "mb_per_operation", "spawn_weight", "cluster_size", "min_reserve", "max_reserve",
+            "depletion_rate", "required_head", "dimensions", "biome_bonuses", "biome_blacklist", "junk_drops",
+            "name_prefixes");
     private static final Set<String> BONUS_KEYS =
             Set.of("tag", "biome", "rarity", "size", "reserve", "dominance", "multiplier");
 
@@ -59,13 +66,11 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
                 }
 
                 OreDefinition parsed = parse(obj, id);
-                if (parsed == null) continue;
 
                 list.add(parsed);
                 CreateTectonic.LOGGER.debug("[Tectonic] Loaded ore entry: {}", parsed);
             } catch (Exception e) {
-                CreateTectonic.LOGGER.error("[Tectonic] Failed to parse ore entry {}: {}",
-                        id, e.getMessage());
+                CreateTectonic.LOGGER.error("[Tectonic] Skipping ore entry {}: {}", id, e.getMessage());
             }
         }
 
@@ -82,57 +87,35 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
         boolean hasItem  = obj.has("item");
         boolean hasFluid = obj.has("fluid");
 
-        if (!hasItem && !hasFluid) {
-            CreateTectonic.LOGGER.warn("[Tectonic] Ore entry {} missing both 'item' and 'fluid' fields, skipping", fileId);
-            return null;
+        if (hasItem == hasFluid) throw new JsonParseException("needs exactly one of 'item' and 'fluid'");
+        for (String key : obj.keySet()) {
+            if (!ORE_KEYS.contains(key))
+                CreateTectonic.LOGGER.warn("[Tectonic] Ore entry {} has unknown key '{}'", fileId, key);
         }
 
-        if (hasItem && hasFluid) {
-            CreateTectonic.LOGGER.warn("[Tectonic] Ore entry {} has both 'item' and 'fluid' fields, preferring 'fluid'", fileId);
-        }
+        OreOutput output = hasFluid
+                ? new OreOutput.Fluid(registered(obj.get("fluid").getAsString(), BuiltInRegistries.FLUID),
+                        atLeast(obj, "mb_per_operation", 250, 1))
+                : new OreOutput.Item(registered(obj.get("item").getAsString(), BuiltInRegistries.ITEM));
 
-        OreOutput output;
-        if (hasFluid) {
-            String fluidName = obj.get("fluid").getAsString();
-            ResourceLocation fluidId = ResourceLocation.tryParse(fluidName);
-            if (fluidId == null) {
-                CreateTectonic.LOGGER.warn("[Tectonic] Ore entry {} has invalid fluid id '{}', skipping", fileId, fluidName);
-                return null;
-            }
-            output = new OreOutput.Fluid(fluidId, getInt(obj, "mb_per_operation", 250));
-        } else {
-            String itemName = obj.get("item").getAsString();
-            ResourceLocation itemId = ResourceLocation.tryParse(itemName);
-            if (itemId == null) {
-                CreateTectonic.LOGGER.warn("[Tectonic] Ore entry {} has invalid item id '{}', skipping", fileId, itemName);
-                return null;
-            }
-            output = new OreOutput.Item(itemId);
-        }
-
-        int spawnWeight    = getInt(obj, "spawn_weight", 10);
-        int clusterSize    = getInt(obj, "cluster_size", 5);
-        int minReserve     = getInt(obj, "min_reserve", 100);
-        int maxReserve     = getInt(obj, "max_reserve", 500);
-        int depletionRate  = getInt(obj, "depletion_rate", 1);
-        HeadTier requiredHead = HeadTier.lenient(getString(obj, "required_head", "iron"));
+        int spawnWeight    = atLeast(obj, "spawn_weight", 10, 0);
+        int clusterSize    = atLeast(obj, "cluster_size", 5, 1);
+        int minReserve     = atLeast(obj, "min_reserve", 100, 0);
+        int maxReserve     = atLeast(obj, "max_reserve", 500, 0);
+        int depletionRate  = atLeast(obj, "depletion_rate", 1, 1);
+        if (clusterSize > MAX_CLUSTER_SIZE) throw new JsonParseException("'cluster_size' is above " + MAX_CLUSTER_SIZE);
+        HeadTier requiredHead = tier(getString(obj, "required_head", "iron"));
 
         List<ResourceLocation> dimensions = new ArrayList<>();
         if (obj.has("dimensions")) {
             for (JsonElement d : obj.getAsJsonArray("dimensions")) {
                 String dimName = d.getAsString();
                 ResourceLocation dimId = ResourceLocation.tryParse(dimName);
-                if (dimId == null) {
-                    CreateTectonic.LOGGER.warn("[Tectonic] Ore entry {} has invalid dimension '{}', skipping", fileId, dimName);
-                    return null;
-                }
+                if (dimId == null) throw new JsonParseException("invalid dimension '" + dimName + "'");
                 dimensions.add(dimId);
             }
         }
-        if (dimensions.isEmpty()) {
-            CreateTectonic.LOGGER.warn("[Tectonic] Ore entry {} has no dimensions, skipping", fileId);
-            return null;
-        }
+        if (dimensions.isEmpty()) throw new JsonParseException("no dimensions");
 
         List<OreDefinition.BiomeBonus> bonuses = new ArrayList<>();
         if (obj.has("biome_bonuses")) {
@@ -157,8 +140,8 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
         if (obj.has("junk_drops")) {
             for (JsonElement j : obj.getAsJsonArray("junk_drops")) {
                 JsonObject jo = j.getAsJsonObject();
-                String jItem  = jo.get("item").getAsString();
-                int weight    = getInt(jo, "weight", 10);
+                String jItem  = registered(jo.get("item").getAsString(), BuiltInRegistries.ITEM).toString();
+                int weight    = atLeast(jo, "weight", 10, 0);
                 junkDrops.add(new OreDefinition.JunkDrop(jItem, weight));
             }
         }
@@ -205,6 +188,26 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
             if (!conditions.stream().allMatch(condition -> condition.test(getContext()))) return false;
         }
         return true;
+    }
+
+    private static ResourceLocation registered(String name, Registry<?> registry) {
+        ResourceLocation id = ResourceLocation.tryParse(name);
+        if (id == null || !registry.containsKey(id))
+            throw new JsonParseException("unknown " + registry.key().location().getPath() + " '" + name + "'");
+        return id;
+    }
+
+    private static HeadTier tier(String name) {
+        for (HeadTier tier : HeadTier.values()) {
+            if (tier.getSerializedName().equalsIgnoreCase(name)) return tier;
+        }
+        throw new JsonParseException("unknown head tier '" + name + "'");
+    }
+
+    private static int atLeast(JsonObject obj, String key, int def, int min) {
+        int value = getInt(obj, key, def);
+        if (value < min) throw new JsonParseException("'" + key + "' is below " + min);
+        return value;
     }
 
     private static int getInt(JsonObject obj, String key, int def) {
