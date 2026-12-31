@@ -19,7 +19,7 @@ public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWei
                             List<BiomeBonus> biomeBonuses,
                             List<BiomeFilter> biomeBlacklist,
                             List<JunkDrop> junkDrops,
-                            List<String> namePrefixes) {
+                            List<String> namePrefixes, boolean infinite) {
     private static final ResourceLocation OVERWORLD = ResourceLocation.withDefaultNamespace("overworld");
     private static final ResourceLocation NETHER = ResourceLocation.withDefaultNamespace("the_nether");
     private static final int MAX_LIST_SIZE = 256;
@@ -106,6 +106,7 @@ public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWei
             b.writeVarInt(drop.weight());
         });
         writeList(buf, def.namePrefixes, FriendlyByteBuf::writeUtf);
+        buf.writeBoolean(def.infinite);
     }
 
     private static OreDefinition decode(RegistryFriendlyByteBuf buf) {
@@ -137,7 +138,7 @@ public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWei
         List<JunkDrop> drops = readList(buf, b -> new JunkDrop(b.readUtf(), b.readVarInt()));
         return new OreDefinition(key, output, spawnWeight, clusterSize, minReserve, maxReserve,
                 depletionRate, head, dimensions, bonuses, blacklist, drops,
-                readList(buf, FriendlyByteBuf::readUtf));
+                readList(buf, FriendlyByteBuf::readUtf), buf.readBoolean());
     }
 
     private static <T> void writeList(FriendlyByteBuf buf, List<T> list,

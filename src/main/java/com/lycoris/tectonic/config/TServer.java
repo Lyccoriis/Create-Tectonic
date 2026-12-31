@@ -158,6 +158,7 @@ public class TServer {
 
     public static class OreGen {
         public final ModConfigSpec.IntValue chunkMinOre;
+        public final ModConfigSpec.BooleanValue infiniteVeins;
         public final ModConfigSpec.DoubleValue backgroundOreChance;
         public final ModConfigSpec.IntValue regrowthPercent;
         public final ModConfigSpec.IntValue regrowthDays;
@@ -186,6 +187,9 @@ public class TServer {
             chunkMinOre = builder
                     .comment("Reserve of chunks outside all clusters. Cluster veins never go below it either.")
                     .defineInRange("chunk_min_ore", 100, 1, 100_000);
+            infiniteVeins = builder
+                    .comment("No vein ever runs out. One ore file can do the same with \"infinite\": true.")
+                    .define("infinite_veins", false);
             backgroundOreChance = builder
                     .comment("Chance from 0 to 1 that a chunk outside all clusters holds any ore.",
                             "0 leaves every such chunk barren, 1 gives each of them ore.")

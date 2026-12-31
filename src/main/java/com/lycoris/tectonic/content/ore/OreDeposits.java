@@ -1,5 +1,6 @@
 package com.lycoris.tectonic.content.ore;
 
+import com.lycoris.tectonic.config.TConfigs;
 import com.lycoris.tectonic.content.ore.gen.OreLayout;
 import com.lycoris.tectonic.content.ore.gen.Placement;
 import com.lycoris.tectonic.content.ore.gen.ReserveSavedData;
@@ -34,12 +35,14 @@ public class OreDeposits {
 
     public static int reserve(ServerLevel level, Placement placement) {
         if (!placement.hasOre()) return -1;
+        if (endless(placement)) return placement.pool();
         return placement.pool() - ReserveSavedData.get(level)
                 .used(placement.poolKey(), placement.ore(), placement.pool(), level.getGameTime());
     }
 
     public static boolean deplete(ServerLevel level, Placement placement) {
         if (!placement.hasOre()) return false;
+        if (endless(placement)) return true;
         ReserveSavedData data = ReserveSavedData.get(level);
         int used = data.used(placement.poolKey(), placement.ore(), placement.pool(), level.getGameTime());
         int reserve = placement.pool() - used;
@@ -47,6 +50,10 @@ public class OreDeposits {
         int step = Math.min(reserve, Math.max(1, placement.ore().depletionRate()));
         data.setUsed(placement.poolKey(), placement.ore(), used + step, level.getGameTime());
         return true;
+    }
+
+    private static boolean endless(Placement placement) {
+        return placement.ore().infinite() || TConfigs.server().oreGen.infiniteVeins.get();
     }
 
     public static void setReserve(ServerLevel level, ChunkPos pos, int amount) {

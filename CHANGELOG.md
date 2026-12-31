@@ -16,6 +16,7 @@
 - A bound Red Brass Compass glints and names its target.
 - Ore files can be turned off with one line.
 - A server setting can leave chunks outside veins empty.
+- Ore files and one server setting make veins endless.
 
 ### Changed
 - Drill goggles say when there is no ore below.

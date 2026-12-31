@@ -11,6 +11,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.common.conditions.ConditionalOps;
 import net.neoforged.neoforge.common.conditions.ICondition;
@@ -30,7 +31,7 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
     private static final Set<String> ORE_KEYS = Set.of("enabled", "conditions", ConditionalOps.DEFAULT_CONDITIONS_KEY,
             "item", "fluid", "mb_per_operation", "spawn_weight", "cluster_size", "min_reserve", "max_reserve",
             "depletion_rate", "required_head", "dimensions", "biome_bonuses", "biome_blacklist", "junk_drops",
-            "name_prefixes");
+            "name_prefixes", "infinite");
     private static final Set<String> BONUS_KEYS =
             Set.of("tag", "biome", "rarity", "size", "reserve", "dominance", "multiplier");
 
@@ -153,7 +154,8 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
 
         return new OreDefinition(fileId, output, spawnWeight, clusterSize,
                 minReserve, maxReserve, depletionRate,
-                requiredHead, dimensions, bonuses, blacklist, junkDrops, namePrefixes);
+                requiredHead, dimensions, bonuses, blacklist, junkDrops, namePrefixes,
+                GsonHelper.getAsBoolean(obj, "infinite", false));
     }
 
     private static OreDefinition.BiomeBonus parseBonus(JsonObject bo, ResourceLocation fileId) {
