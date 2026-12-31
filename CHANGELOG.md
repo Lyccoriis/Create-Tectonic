@@ -17,6 +17,7 @@
 - Ore files can be turned off with one line.
 - A server setting can leave chunks outside veins empty.
 - Ore files and one server setting make veins endless.
+- Ore files can set their own regrowth.
 
 ### Changed
 - Drill goggles say when there is no ore below.

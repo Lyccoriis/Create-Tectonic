@@ -31,7 +31,8 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
     private static final Set<String> ORE_KEYS = Set.of("enabled", "conditions", ConditionalOps.DEFAULT_CONDITIONS_KEY,
             "item", "fluid", "mb_per_operation", "spawn_weight", "cluster_size", "min_reserve", "max_reserve",
             "depletion_rate", "required_head", "dimensions", "biome_bonuses", "biome_blacklist", "junk_drops",
-            "name_prefixes", "infinite");
+            "name_prefixes", "infinite",
+            "regrowth_percent", "regrowth_days");
     private static final Set<String> BONUS_KEYS =
             Set.of("tag", "biome", "rarity", "size", "reserve", "dominance", "multiplier");
 
@@ -155,7 +156,9 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
         return new OreDefinition(fileId, output, spawnWeight, clusterSize,
                 minReserve, maxReserve, depletionRate,
                 requiredHead, dimensions, bonuses, blacklist, junkDrops, namePrefixes,
-                GsonHelper.getAsBoolean(obj, "infinite", false));
+                GsonHelper.getAsBoolean(obj, "infinite", false),
+                obj.has("regrowth_percent") ? atLeast(obj, "regrowth_percent", 0, 0) : -1,
+                obj.has("regrowth_days") ? atLeast(obj, "regrowth_days", 1, 1) : -1);
     }
 
     private static OreDefinition.BiomeBonus parseBonus(JsonObject bo, ResourceLocation fileId) {

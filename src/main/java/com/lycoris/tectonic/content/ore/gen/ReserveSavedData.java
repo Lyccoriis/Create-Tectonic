@@ -29,13 +29,15 @@ public final class ReserveSavedData extends SavedData {
     public int used(long key, OreDefinition ore, int pool, long now) {
         Used entry = used.get(key);
         if (entry == null || !entry.ore.equals(ore.id().toString())) return 0;
-        return pool - regrown(Math.max(0, pool - entry.amount), pool, now - entry.lastDrain);
+        return pool - regrown(ore, Math.max(0, pool - entry.amount), pool, now - entry.lastDrain);
     }
 
-    private static int regrown(int stored, int pool, long elapsed) {
-        long floor = (long) pool * TConfigs.server().oreGen.regrowthPercent.get() / 100;
+    private static int regrown(OreDefinition ore, int stored, int pool, long elapsed) {
+        int percent = ore.regrowthPercent() < 0 ? TConfigs.server().oreGen.regrowthPercent.get() : Math.min(100, ore.regrowthPercent());
+        int days = ore.regrowthDays() < 0 ? TConfigs.server().oreGen.regrowthDays.get() : ore.regrowthDays();
+        long floor = (long) pool * percent / 100;
         if (stored >= floor) return stored;
-        long duration = TConfigs.server().oreGen.regrowthDays.get() * TICKS_PER_DAY;
+        long duration = days * TICKS_PER_DAY;
         long gained = floor * Math.clamp(elapsed, 0, duration) / duration;
         return (int) Math.min(floor, stored + gained);
     }
