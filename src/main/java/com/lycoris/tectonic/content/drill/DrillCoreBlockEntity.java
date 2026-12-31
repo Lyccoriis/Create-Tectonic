@@ -78,6 +78,11 @@ public class DrillCoreBlockEntity extends KineticBlockEntity implements IHaveGog
         Lang.builder("create_tectonic").translate("gui.goggles.drill_not_working")
                 .style(ChatFormatting.RED)
                 .forGoggles(tooltip);
+        if (status == DrillStatus.NOTHING_HERE) {
+            Lang.builder("create_tectonic").translate("gui.goggles.drill_no_ore_below")
+                    .style(ChatFormatting.RED)
+                    .forGoggles(tooltip);
+        }
         Lang.builder("create_tectonic").translate("gui.goggles.drill_next_step")
                 .style(ChatFormatting.GRAY)
                 .forGoggles(tooltip);

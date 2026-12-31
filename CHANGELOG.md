@@ -18,6 +18,7 @@
 - The Geology Table is called the Research Table.
 - The Survey Auger costs a late game recipe.
 - Ore files set deposit names and translations can change them.
+- Drill goggles say when there is no ore below.
 
 ### Removed
 - Drill heads no longer jump into the Haversack on pickup.
