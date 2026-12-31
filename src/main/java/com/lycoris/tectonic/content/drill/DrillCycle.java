@@ -15,9 +15,11 @@ import com.lycoris.tectonic.foundation.DevMode;
 import com.lycoris.tectonic.foundation.TectonicMessage;
 import com.lycoris.tectonic.registry.ModTags;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
@@ -124,21 +126,29 @@ public final class DrillCycle {
     }
 
     private static int junk(DrillOutput output, RandomSource random, List<OreDefinition.JunkDrop> oreJunk) {
-        ResourceLocation id = ResourceLocation.tryParse(rollJunkDrop(random, oreJunk));
+        String drop = rollJunkDrop(random, oreJunk);
+        if (drop == null) return 0;
+        ResourceLocation id = drop.startsWith("#") ? fromTag(drop.substring(1), random) : ResourceLocation.tryParse(drop);
         if (id == null) return 0;
         return output.insert(new OreOutput.Item(id), 1, false) ? 1 : 0;
     }
 
+    private static ResourceLocation fromTag(String tag, RandomSource random) {
+        return BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM, ResourceLocation.parse(tag)))
+                .flatMap(items -> items.getRandomElement(random))
+                .map(item -> BuiltInRegistries.ITEM.getKey(item.value()))
+                .orElse(null);
+    }
+
     private static String rollJunkDrop(RandomSource random, List<OreDefinition.JunkDrop> oreJunk) {
-        if (!oreJunk.isEmpty()) {
+        if (oreJunk != null) {
             int total = oreJunk.stream().mapToInt(OreDefinition.JunkDrop::weight).sum();
-            if (total > 0) {
-                int roll = random.nextInt(total);
-                int cum = 0;
-                for (OreDefinition.JunkDrop drop : oreJunk) {
-                    cum += drop.weight();
-                    if (roll < cum) return drop.item();
-                }
+            if (total <= 0) return null;
+            int roll = random.nextInt(total);
+            int cum = 0;
+            for (OreDefinition.JunkDrop drop : oreJunk) {
+                cum += drop.weight();
+                if (roll < cum) return drop.item();
             }
         }
         int wCobble = TConfigs.server().oreGen.junkWeightCobblestone.get();

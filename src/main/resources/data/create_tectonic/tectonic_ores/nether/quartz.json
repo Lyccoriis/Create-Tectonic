@@ -13,6 +13,10 @@
     "biome_blacklist": [
         {"biome": "minecraft:basalt_deltas"}
     ],
-    "junk_drops": [],
+    "junk_drops": [
+        {"item": "minecraft:netherrack", "weight": 60},
+        {"item": "minecraft:basalt", "weight": 25},
+        {"item": "minecraft:blackstone", "weight": 15}
+    ],
     "name_prefixes": ["deposit.create_tectonic.quartz.quartziferous", "deposit.create_tectonic.quartz.silicic", "deposit.create_tectonic.quartz.rhyolitic", "deposit.create_tectonic.quartz.felsic", "deposit.create_tectonic.quartz.vitreous"]
 }

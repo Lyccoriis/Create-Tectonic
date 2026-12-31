@@ -12,6 +12,10 @@
         {"biome": "minecraft:crimson_forest", "rarity": 1.5}
     ],
     "biome_blacklist": [],
-    "junk_drops": [],
+    "junk_drops": [
+        {"item": "minecraft:netherrack", "weight": 60},
+        {"item": "minecraft:basalt", "weight": 25},
+        {"item": "minecraft:blackstone", "weight": 15}
+    ],
     "name_prefixes": ["deposit.create_tectonic.gold_nugget.disseminated", "deposit.create_tectonic.gold_nugget.peppered", "deposit.create_tectonic.gold_nugget.specular", "deposit.create_tectonic.gold_nugget.interstitial"]
 }

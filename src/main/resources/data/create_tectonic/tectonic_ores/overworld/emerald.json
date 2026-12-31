@@ -14,6 +14,5 @@
     "biome_blacklist": [
         {"tag": "c:is_wet/overworld"}
     ],
-    "junk_drops": [],
     "name_prefixes": ["deposit.create_tectonic.emerald.berylline", "deposit.create_tectonic.emerald.viridian", "deposit.create_tectonic.emerald.prasine", "deposit.create_tectonic.emerald.smaragdine", "deposit.create_tectonic.emerald.chromiferous"]
 }

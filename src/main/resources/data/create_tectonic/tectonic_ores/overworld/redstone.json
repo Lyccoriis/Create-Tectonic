@@ -12,6 +12,5 @@
         {"tag": "c:is_jungle", "rarity": 1.3}
     ],
     "biome_blacklist": [],
-    "junk_drops": [],
     "name_prefixes": ["deposit.create_tectonic.redstone.lithic", "deposit.create_tectonic.redstone.ferroflux", "deposit.create_tectonic.redstone.pyritic", "deposit.create_tectonic.redstone.cinnabaric", "deposit.create_tectonic.redstone.voltaic"]
 }

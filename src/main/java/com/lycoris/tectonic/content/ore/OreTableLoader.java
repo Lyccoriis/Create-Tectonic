@@ -138,11 +138,12 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
             }
         }
 
-        List<OreDefinition.JunkDrop> junkDrops = new ArrayList<>();
+        List<OreDefinition.JunkDrop> junkDrops = null;
         if (obj.has("junk_drops")) {
+            junkDrops = new ArrayList<>();
             for (JsonElement j : obj.getAsJsonArray("junk_drops")) {
                 JsonObject jo = j.getAsJsonObject();
-                String jItem  = registered(jo.get("item").getAsString(), BuiltInRegistries.ITEM).toString();
+                String jItem  = junkItem(jo.get("item").getAsString());
                 int weight    = atLeast(jo, "weight", 10, 0);
                 junkDrops.add(new OreDefinition.JunkDrop(jItem, weight));
             }
@@ -200,6 +201,13 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
         if (id == null || !registry.containsKey(id))
             throw new JsonParseException("unknown " + registry.key().location().getPath() + " '" + name + "'");
         return id;
+    }
+
+    private static String junkItem(String name) {
+        if (!name.startsWith("#")) return registered(name, BuiltInRegistries.ITEM).toString();
+        if (ResourceLocation.tryParse(name.substring(1)) == null)
+            throw new JsonParseException("invalid tag '" + name + "'");
+        return name;
     }
 
     private static HeadTier tier(String name) {

@@ -18,6 +18,7 @@
 - A server setting can leave chunks outside veins empty.
 - Ore files and one server setting make veins endless.
 - Ore files can set their own regrowth.
+- Ore files take junk tags, or an empty list for no junk.
 
 ### Changed
 - Drill goggles say when there is no ore below.
@@ -25,6 +26,7 @@
 - The Survey Auger costs a late game recipe.
 - Ore files set deposit names and translations can change them.
 - Ore files take every NeoForge load condition.
+- Nether veins drop nether rock as junk.
 
 ### Removed
 - Drill heads no longer jump into the Haversack on pickup.

@@ -37,7 +37,7 @@ public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWei
         dimensions = dimensions != null ? List.copyOf(dimensions) : List.of();
         biomeBonuses = biomeBonuses != null ? List.copyOf(biomeBonuses) : List.of();
         biomeBlacklist = biomeBlacklist != null ? List.copyOf(biomeBlacklist) : List.of();
-        junkDrops = junkDrops != null ? List.copyOf(junkDrops) : List.of();
+        junkDrops = junkDrops != null ? List.copyOf(junkDrops) : null;
         namePrefixes = namePrefixes != null ? List.copyOf(namePrefixes) : List.of();
     }
 
@@ -102,7 +102,8 @@ public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWei
             writeNullable(b, filter.tag());
             writeNullable(b, filter.biome());
         });
-        writeList(buf, def.junkDrops, (b, drop) -> {
+        buf.writeBoolean(def.junkDrops != null);
+        if (def.junkDrops != null) writeList(buf, def.junkDrops, (b, drop) -> {
             b.writeUtf(drop.item());
             b.writeVarInt(drop.weight());
         });
@@ -138,7 +139,9 @@ public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWei
             String tag = readNullable(b);
             return new BiomeFilter(tag, readNullable(b));
         });
-        List<JunkDrop> drops = readList(buf, b -> new JunkDrop(b.readUtf(), b.readVarInt()));
+        List<JunkDrop> drops = buf.readBoolean()
+                ? readList(buf, b -> new JunkDrop(b.readUtf(), b.readVarInt()))
+                : null;
         return new OreDefinition(key, output, spawnWeight, clusterSize, minReserve, maxReserve,
                 depletionRate, head, dimensions, bonuses, blacklist, drops,
                 readList(buf, FriendlyByteBuf::readUtf), buf.readBoolean(), buf.readVarInt(), buf.readVarInt());

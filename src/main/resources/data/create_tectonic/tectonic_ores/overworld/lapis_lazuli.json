@@ -12,6 +12,5 @@
         {"tag": "c:is_desert", "rarity": 1.5}
     ],
     "biome_blacklist": [],
-    "junk_drops": [],
     "name_prefixes": ["deposit.create_tectonic.lapis_lazuli.lazurite", "deposit.create_tectonic.lapis_lazuli.cerulean", "deposit.create_tectonic.lapis_lazuli.azurite", "deposit.create_tectonic.lapis_lazuli.hauynite", "deposit.create_tectonic.lapis_lazuli.sodalitic"]
 }

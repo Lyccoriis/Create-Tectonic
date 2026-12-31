@@ -12,6 +12,10 @@
         {"biome": "minecraft:warped_forest", "rarity": 1.5}
     ],
     "biome_blacklist": [],
-    "junk_drops": [],
+    "junk_drops": [
+        {"item": "minecraft:netherrack", "weight": 60},
+        {"item": "minecraft:basalt", "weight": 25},
+        {"item": "minecraft:blackstone", "weight": 15}
+    ],
     "name_prefixes": ["deposit.create_tectonic.phosphor.phosphoric", "deposit.create_tectonic.phosphor.luminescent", "deposit.create_tectonic.phosphor.glow", "deposit.create_tectonic.phosphor.radiant", "deposit.create_tectonic.phosphor.lucent"]
 }
