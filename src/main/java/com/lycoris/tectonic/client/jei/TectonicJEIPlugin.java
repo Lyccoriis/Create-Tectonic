@@ -192,7 +192,7 @@ public class TectonicJEIPlugin implements IModPlugin {
                         resEntry.getValue().open(), StandardCharsets.UTF_8)) {
                     JsonObject obj = gson.fromJson(reader, JsonObject.class);
                     if (obj == null || (!obj.has("item") && !obj.has("fluid"))) continue;
-                    if (obj.has("conditions")) continue;
+                    if (OreTableLoader.CONDITION_KEYS.stream().anyMatch(obj::has)) continue;
 
                     OreDefinition parsed = OreTableLoader.parse(obj, id);
                     if (parsed != null) entries.add(parsed);

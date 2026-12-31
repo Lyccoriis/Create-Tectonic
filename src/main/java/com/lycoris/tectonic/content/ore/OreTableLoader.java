@@ -1,16 +1,17 @@
 package com.lycoris.tectonic.content.ore;
 
 import com.google.gson.Gson;
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParseException;
 import com.lycoris.tectonic.CreateTectonic;
 import com.lycoris.tectonic.content.head.HeadTier;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
-import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.conditions.ConditionalOps;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +20,8 @@ import java.util.Set;
 
 public class OreTableLoader extends SimpleJsonResourceReloadListener {
     public static final String FOLDER = "tectonic_ores";
+
+    public static final List<String> CONDITION_KEYS = List.of(ConditionalOps.DEFAULT_CONDITIONS_KEY, "conditions");
 
     private static final Gson GSON = new Gson();
     private static final Set<String> BONUS_KEYS =
@@ -45,17 +48,16 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
 
             JsonObject obj = element.getAsJsonObject();
 
-            if (obj.has("enabled") && !obj.get("enabled").getAsBoolean()) {
-                CreateTectonic.LOGGER.debug("[Tectonic] Skipping {} (disabled)", id);
-                continue;
-            }
-
-            if (!conditionsMet(obj, id)) {
-                CreateTectonic.LOGGER.debug("[Tectonic] Skipping {} (conditions not met)", id);
-                continue;
-            }
-
             try {
+                if (obj.has("enabled") && !obj.get("enabled").getAsBoolean()) {
+                    CreateTectonic.LOGGER.debug("[Tectonic] Skipping {} (disabled)", id);
+                    continue;
+                }
+                if (!conditionsMet(obj)) {
+                    CreateTectonic.LOGGER.debug("[Tectonic] Skipping {} (conditions not met)", id);
+                    continue;
+                }
+
                 OreDefinition parsed = parse(obj, id);
                 if (parsed == null) continue;
 
@@ -195,54 +197,14 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
         return new OreDefinition.BiomeBonus(tag, biome, rarity, size, reserve, dominance);
     }
 
-    public static boolean conditionsMet(JsonObject obj, ResourceLocation id) {
-        return !obj.has("conditions") || evaluateConditions(obj.getAsJsonArray("conditions"), id);
-    }
-
-    private static boolean evaluateConditions(JsonArray conditions, ResourceLocation id) {
-        for (JsonElement condEl : conditions) {
-            if (!condEl.isJsonObject()) continue;
-            JsonObject cond = condEl.getAsJsonObject();
-            String type = getString(cond, "type", "");
-
-            boolean result = evaluateSingleCondition(cond, type, id);
-            if (!result) return false;
+    private boolean conditionsMet(JsonObject obj) {
+        ConditionalOps<JsonElement> ops = makeConditionalOps();
+        for (String key : CONDITION_KEYS) {
+            if (!obj.has(key)) continue;
+            List<ICondition> conditions = ICondition.LIST_CODEC.parse(ops, obj.get(key)).getOrThrow(JsonParseException::new);
+            if (!conditions.stream().allMatch(condition -> condition.test(getContext()))) return false;
         }
         return true;
-    }
-
-    private static boolean evaluateSingleCondition(JsonObject cond, String type, ResourceLocation id) {
-        return switch (type) {
-            case "neoforge:mod_loaded" -> {
-                String modid = getString(cond, "modid", "");
-                yield ModList.get().isLoaded(modid);
-            }
-            case "neoforge:not" -> {
-                if (!cond.has("value") || !cond.get("value").isJsonObject()) yield true;
-                JsonObject inner = cond.getAsJsonObject("value");
-                String innerType = getString(inner, "type", "");
-                yield !evaluateSingleCondition(inner, innerType, id);
-            }
-            case "neoforge:and" -> {
-                if (!cond.has("values") || !cond.get("values").isJsonArray()) yield true;
-                yield evaluateConditions(cond.getAsJsonArray("values"), id);
-            }
-            case "neoforge:or" -> {
-                if (!cond.has("values") || !cond.get("values").isJsonArray()) yield true;
-                for (JsonElement v : cond.getAsJsonArray("values")) {
-                    if (!v.isJsonObject()) continue;
-                    JsonObject vo = v.getAsJsonObject();
-                    String vt = getString(vo, "type", "");
-                    if (evaluateSingleCondition(vo, vt, id)) yield true;
-                }
-                yield false;
-            }
-            default -> {
-                CreateTectonic.LOGGER.debug(
-                        "[Tectonic] Unknown condition type '{}' in {}, treating as true", type, id);
-                yield true;
-            }
-        };
     }
 
     private static int getInt(JsonObject obj, String key, int def) {
