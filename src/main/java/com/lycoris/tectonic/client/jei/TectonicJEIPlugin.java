@@ -238,10 +238,8 @@ public class TectonicJEIPlugin implements IModPlugin {
 
         @Override
         public ResourceLocation getRegistryName(OreDefinition recipe) {
-            String sanitized = recipe.id().toString().replace(":", "/");
-            return ResourceLocation.fromNamespaceAndPath(
-                    CreateTectonic.MOD_ID,
-                    "reserve_vein/" + sanitized + "/" + recipe.dimensionKey());
+            String sanitized = recipe.key().toString().replace(":", "/");
+            return ResourceLocation.fromNamespaceAndPath(CreateTectonic.MOD_ID, "reserve_vein/" + sanitized);
         }
 
         @Override

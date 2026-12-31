@@ -1,5 +1,6 @@
 package com.lycoris.tectonic.content.ore.gen;
 
+import com.lycoris.tectonic.CreateTectonic;
 import com.lycoris.tectonic.config.TConfigs;
 import com.lycoris.tectonic.config.TServer;
 import com.lycoris.tectonic.content.ore.OreDefinition;
@@ -14,6 +15,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
+import java.util.Comparator;
 import java.util.List;
 
 public final class OreLayout {
@@ -37,6 +39,7 @@ public final class OreLayout {
     private Settings settings;
     private int checkedTick;
     private List<OreDefinition> table = List.of();
+    private long[] salts = new long[0];
     private long seed;
     private SimplexNoise noise;
     private float reach;
@@ -107,6 +110,7 @@ public final class OreLayout {
         table = now.table.forDimension(dimension);
         seed = mix(level.getSeed() ^ mix(dimension.toString().hashCode()) ^ now.salt);
         noise = new SimplexNoise(RandomSource.create(hash(seed, 0L, SALT_NOISE)));
+        salts = table.stream().mapToLong(def -> saltName(def).hashCode()).toArray();
         float widest = 0f;
         for (OreDefinition def : table) {
             widest = Math.max(widest, def.clusterSize() * BiomeFilter.maxSize(def));
@@ -114,6 +118,15 @@ public final class OreLayout {
         reach = Math.max(1f, widest + (float) now.amplitude);
         cells.clear();
         chunks.clear();
+    }
+
+    private String saltName(OreDefinition def) {
+        OreDefinition first = table.stream()
+                .filter(other -> other.id().equals(def.id()))
+                .min(Comparator.comparing((OreDefinition other) -> !other.key().getNamespace().equals(CreateTectonic.MOD_ID))
+                        .thenComparing(OreDefinition::key))
+                .orElse(def);
+        return first == def ? def.id().toString() : def.key().toString();
     }
 
     private Placement compute(int cx, int cz) {
@@ -196,13 +209,13 @@ public final class OreLayout {
     private Pick pick(Holder<Biome> biome, long key, long salt) {
         Pick best = null;
         double bestKey = Double.MAX_VALUE;
-        for (OreDefinition def : table) {
+        for (int i = 0; i < salts.length; i++) {
+            OreDefinition def = table.get(i);
             if (BiomeFilter.isBlacklisted(biome, def)) continue;
             BiomeEffect effect = BiomeFilter.effect(biome, def);
             double weight = def.spawnWeight() * (double) effect.rarity();
             if (weight <= 0) continue;
-            long idSalt = salt ^ ((long) def.id().toString().hashCode() << 32);
-            double score = -StrictMath.log(unitOpen(hash(seed, key, idSalt))) / weight;
+            double score = -StrictMath.log(unitOpen(hash(seed, key, salt ^ (salts[i] << 32)))) / weight;
             if (score < bestKey) {
                 bestKey = score;
                 best = new Pick(def, effect);

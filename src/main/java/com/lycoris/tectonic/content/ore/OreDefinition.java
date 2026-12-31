@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.Function;
 
-public record OreDefinition(OreOutput output, int spawnWeight, int clusterSize,
+public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWeight, int clusterSize,
                             int minReserve, int maxReserve, int depletionRate,
                             HeadTier requiredHead,
                             List<ResourceLocation> dimensions,
@@ -78,6 +78,7 @@ public record OreDefinition(OreOutput output, int spawnWeight, int clusterSize,
             StreamCodec.of(OreDefinition::encode, OreDefinition::decode);
 
     private static void encode(RegistryFriendlyByteBuf buf, OreDefinition def) {
+        buf.writeResourceLocation(def.key);
         buf.writeBoolean(def.isFluid());
         buf.writeResourceLocation(def.id());
         if (def.isFluid()) buf.writeVarInt(def.mbPerOperation());
@@ -108,6 +109,7 @@ public record OreDefinition(OreOutput output, int spawnWeight, int clusterSize,
     }
 
     private static OreDefinition decode(RegistryFriendlyByteBuf buf) {
+        ResourceLocation key = buf.readResourceLocation();
         boolean fluid = buf.readBoolean();
         ResourceLocation id = buf.readResourceLocation();
         OreOutput output = fluid
@@ -133,7 +135,7 @@ public record OreDefinition(OreOutput output, int spawnWeight, int clusterSize,
             return new BiomeFilter(tag, readNullable(b));
         });
         List<JunkDrop> drops = readList(buf, b -> new JunkDrop(b.readUtf(), b.readVarInt()));
-        return new OreDefinition(output, spawnWeight, clusterSize, minReserve, maxReserve,
+        return new OreDefinition(key, output, spawnWeight, clusterSize, minReserve, maxReserve,
                 depletionRate, head, dimensions, bonuses, blacklist, drops,
                 readList(buf, FriendlyByteBuf::readUtf));
     }

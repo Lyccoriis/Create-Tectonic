@@ -47,12 +47,10 @@ public final class VeinSearch {
             TectonicMessage.toPlayer(player, Component.translatable(KEY + "no_table"));
             return 0;
         }
-        OreDefinition wanted = null;
+        ResourceLocation wanted = null;
         if (ore != null && !(ore.getNamespace().equals("minecraft") && ore.getPath().equals("any"))) {
-            for (OreDefinition def : table) {
-                if (def.id().equals(ore)) wanted = def;
-            }
-            if (wanted == null) {
+            wanted = ore;
+            if (table.stream().noneMatch(def -> def.id().equals(ore))) {
                 TectonicMessage.toPlayer(player, Component.translatable(KEY + "unknown_ore", ore.toString()));
                 return 0;
             }
@@ -70,7 +68,7 @@ public final class VeinSearch {
         return 1;
     }
 
-    private static List<Hit> search(ServerLevel level, BlockPos from, OreDefinition wanted, int min, int max, int radius) {
+    private static List<Hit> search(ServerLevel level, BlockPos from, ResourceLocation wanted, int min, int max, int radius) {
         OreLayout layout = OreLayout.of(level);
         int fromX = from.getX() >> 4;
         int fromZ = from.getZ() >> 4;
@@ -78,7 +76,7 @@ public final class VeinSearch {
         for (int gx = Math.floorDiv(fromX - radius, OreLayout.CELL); gx <= Math.floorDiv(fromX + radius, OreLayout.CELL); gx++) {
             for (int gz = Math.floorDiv(fromZ - radius, OreLayout.CELL); gz <= Math.floorDiv(fromZ + radius, OreLayout.CELL); gz++) {
                 Placement mother = layout.motherOf(gx, gz);
-                if (!mother.hasOre() || wanted != null && mother.ore() != wanted) continue;
+                if (!mother.hasOre() || wanted != null && !mother.ore().id().equals(wanted)) continue;
                 ChunkPos chunk = new ChunkPos(mother.poolKey());
                 int dx = chunk.x - fromX;
                 int dz = chunk.z - fromZ;

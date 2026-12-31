@@ -151,7 +151,7 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
             for (JsonElement n : obj.getAsJsonArray("name_prefixes")) namePrefixes.add(n.getAsString());
         }
 
-        return new OreDefinition(output, spawnWeight, clusterSize,
+        return new OreDefinition(fileId, output, spawnWeight, clusterSize,
                 minReserve, maxReserve, depletionRate,
                 requiredHead, dimensions, bonuses, blacklist, junkDrops, namePrefixes);
     }

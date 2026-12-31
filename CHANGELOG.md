@@ -7,6 +7,7 @@
 - The Haversack stays shut inside the creative list.
 - One broken ore file no longer breaks a datapack reload.
 - Ore files with unknown items or tiers are skipped.
+- Two ore files can share one item as rich and poor veins.
 
 ### Added
 - Create Tectonic has its own creative tab with named sections.
