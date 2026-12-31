@@ -184,7 +184,7 @@ public class TServer {
         OreGen(ModConfigSpec.Builder builder) {
             builder.push("reserve");
             chunkMinOre = builder
-                    .comment("Reserve assigned to background chunks outside all clusters.")
+                    .comment("Reserve of chunks outside all clusters. Cluster veins never go below it either.")
                     .defineInRange("chunk_min_ore", 100, 1, 100_000);
             backgroundOreChance = builder
                     .comment("Chance from 0 to 1 that a chunk outside all clusters holds any ore.",

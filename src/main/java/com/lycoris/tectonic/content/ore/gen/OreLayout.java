@@ -184,7 +184,7 @@ public final class OreLayout {
         double u = unit(hash(seed, key, SALT_POOL));
         int min = ore.minReserve();
         int max = Math.max(min, ore.maxReserve());
-        int base = min + (int) (u * (max - min + 1));
+        int base = (int) Math.min(max, min + (long) (u * ((long) max - min + 1)));
         int pool = (int) Math.min(Integer.MAX_VALUE,
                 Math.max(settings.chunkMinOre, Math.round(base * (double) pick.effect.reserve())));
         long edge = hash(seed, key, SALT_EDGE);
