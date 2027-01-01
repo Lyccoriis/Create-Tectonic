@@ -26,7 +26,7 @@
             "type": "create:deploying",
             "ingredients": [
                 {"item": "create_tectonic:incomplete_seismic_mechanism"},
-                {"item": "create:iron_sheet"}
+                {"tag": "c:plates/iron"}
             ],
             "results": [
                 {"id": "create_tectonic:incomplete_seismic_mechanism"}

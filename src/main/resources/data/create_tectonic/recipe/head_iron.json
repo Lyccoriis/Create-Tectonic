@@ -2,7 +2,7 @@
     "type": "minecraft:crafting_shaped",
     "pattern": [" SS", "SAS", "RS "],
     "key": {
-        "S": {"item": "create:iron_sheet"},
+        "S": {"tag": "c:plates/iron"},
         "A": {"item": "create:andesite_alloy"},
         "R": {"item": "create_tectonic:reinforced_iron_sheet"}
     },

@@ -2,7 +2,7 @@
     "type": "minecraft:crafting_shaped",
     "pattern": ["I I", "WCW"],
     "key": {
-        "I": {"item": "create:iron_sheet"},
+        "I": {"tag": "c:plates/iron"},
         "W": {"tag": "minecraft:planks"},
         "C": {"item": "create:andesite_casing"}
     },

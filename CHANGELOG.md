@@ -39,6 +39,7 @@
 - Ore files set deposit names and translations can change them.
 - Ore files take every NeoForge load condition.
 - Nether veins drop nether rock as junk.
+- Recipes accept any mod's plates, iron ingots and netherite ingots.
 
 ### Removed
 - Drill heads no longer jump into the Haversack on pickup.

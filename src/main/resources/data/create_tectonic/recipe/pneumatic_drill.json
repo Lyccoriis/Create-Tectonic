@@ -3,7 +3,7 @@
     "pattern": [" P ", "CMC", " A "],
     "key": {
         "P": {"item": "create:precision_mechanism"},
-        "C": {"item": "create:copper_sheet"},
+        "C": {"tag": "c:plates/copper"},
         "M": {"item": "create:fluid_pipe"},
         "A": {"item": "create:andesite_alloy"}
     },

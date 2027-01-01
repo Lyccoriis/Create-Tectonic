@@ -1,1 +1,8 @@
-{"type":"minecraft:crafting_shapeless","ingredients":[{"item":"minecraft:book"},{"item":"create:iron_sheet"}],"result":{"id":"create_tectonic:tectonic_compendium","count":1}}
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {"item": "minecraft:book"},
+        {"tag": "c:plates/iron"}
+    ],
+    "result": {"id": "create_tectonic:tectonic_compendium", "count": 1}
+}

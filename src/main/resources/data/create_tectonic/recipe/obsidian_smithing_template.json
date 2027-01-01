@@ -2,7 +2,7 @@
     "type": "minecraft:crafting_shaped",
     "pattern": [" S ", "DOD", "SRS"],
     "key": {
-        "S": {"item": "create:sturdy_sheet"},
+        "S": {"tag": "c:plates/obsidian"},
         "D": {"item": "create:powdered_obsidian"},
         "O": {"item": "minecraft:obsidian"},
         "R": {"item": "create_tectonic:reinforced_iron_sheet"}

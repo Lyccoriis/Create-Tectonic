@@ -2,7 +2,7 @@
     "type": "minecraft:crafting_shaped",
     "pattern": [" BB", "BAB", "RB "],
     "key": {
-        "B": {"item": "create:brass_sheet"},
+        "B": {"tag": "c:plates/brass"},
         "A": {"item": "create:brass_block"},
         "R": {"item": "create_tectonic:reinforced_iron_sheet"}
     },

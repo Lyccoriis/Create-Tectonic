@@ -2,7 +2,7 @@
     "type": "minecraft:crafting_shapeless",
     "ingredients": [
         {"item": "minecraft:compass"},
-        {"item": "create:copper_sheet"},
+        {"tag": "c:plates/copper"},
         {"item": "create_tectonic:red_brass"}
     ],
     "result": {"id": "create_tectonic:redbrass_compass", "count": 1}

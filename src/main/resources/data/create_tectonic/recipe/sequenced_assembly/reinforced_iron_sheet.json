@@ -1,6 +1,6 @@
 {
     "type": "create:sequenced_assembly",
-    "ingredient": {"item": "create:iron_sheet"},
+    "ingredient": {"tag": "c:plates/iron"},
     "results": [
         {"id": "create_tectonic:reinforced_iron_sheet"}
     ],
