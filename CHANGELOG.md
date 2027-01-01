@@ -45,3 +45,8 @@
 
 ### Removed
 - Drill heads no longer jump into the Haversack on pickup.
+
+### Ponder
+
+#### Reinforced Iron Sheet
+- Making casing is now explained.

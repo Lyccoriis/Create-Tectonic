@@ -7,6 +7,7 @@ import com.lycoris.tectonic.client.compass.CompassClient;
 import com.lycoris.tectonic.client.drill.DrillRenderer;
 import com.lycoris.tectonic.client.researchtable.ResearchTableRenderer;
 import com.lycoris.tectonic.client.mechanicaldrill.TectonicDrillRenderer;
+import com.lycoris.tectonic.client.ponder.TectonicPonderPlugin;
 import com.lycoris.tectonic.client.reserve.ReserveItemModel;
 import com.lycoris.tectonic.client.reserve.ReserveItemRenderer;
 import com.lycoris.tectonic.client.surveyauger.SurveyAugerRenderer;
@@ -19,6 +20,7 @@ import com.lycoris.tectonic.registry.ModItems;
 import com.lycoris.tectonic.registry.ModMenuTypes;
 import com.simibubi.create.CreateClient;
 import com.simibubi.create.foundation.item.render.CustomRenderedItemModel;
+import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.client.resources.model.BakedModel;
@@ -135,6 +137,7 @@ public class ClientEvents {
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             TectonicTooltips.register();
+            PonderIndex.addPlugin(new TectonicPonderPlugin());
 
             ItemProperties.register(
                     ModBlocks.TECTONIC_DRILL_ITEM.get(),
