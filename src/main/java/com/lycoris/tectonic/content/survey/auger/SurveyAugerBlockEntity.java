@@ -1,6 +1,7 @@
 package com.lycoris.tectonic.content.survey.auger;
 
 import com.lycoris.tectonic.config.TConfigs;
+import com.lycoris.tectonic.config.TServer;
 import com.lycoris.tectonic.content.compendium.BookSync;
 import com.lycoris.tectonic.content.compendium.TectonicCompendiumItem;
 import com.lycoris.tectonic.content.compendium.book.CompendiumBook;
@@ -40,13 +41,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public class SurveyAugerBlockEntity extends KineticBlockEntity {
-    private static final int RADIUS_IRON      = 2;
-    private static final int RADIUS_BRASS     = 3;
-    private static final int RADIUS_DIAMOND   = 5;
-    private static final int RADIUS_NETHERITE = 7;
-    private static final int RADIUS_CREATIVE  = 10;
-
-    private static final int OBSIDIAN_EXTRA_RADIUS = 2;
     private static final float OBSIDIAN_INTERVAL = 1.5f;
     private static final float QUARTZ_INTERVAL = 0.5f;
 
@@ -433,15 +427,16 @@ public class SurveyAugerBlockEntity extends KineticBlockEntity {
 
     private int getRadius() {
         ItemStack head = inventory.getStackInSlot(SLOT_HEAD);
-        if (!(head.getItem() instanceof DrillHeadItem headItem)) return RADIUS_IRON;
+        if (!(head.getItem() instanceof DrillHeadItem headItem)) return TConfigs.server().auger.radiusIron.get();
+        TServer.Auger config = TConfigs.server().auger;
         int radius = switch (headItem.getHeadType().spec().tier()) {
-            case BRASS -> RADIUS_BRASS;
-            case DIAMOND -> RADIUS_DIAMOND;
-            case NETHERITE -> RADIUS_NETHERITE;
-            case CREATIVE -> RADIUS_CREATIVE;
-            default -> RADIUS_IRON;
+            case BRASS -> config.radiusBrass.get();
+            case DIAMOND -> config.radiusDiamond.get();
+            case NETHERITE -> config.radiusNetherite.get();
+            case CREATIVE -> config.radiusCreative.get();
+            default -> config.radiusIron.get();
         };
-        return branch() == HeadBranch.OBSIDIAN ? radius + OBSIDIAN_EXTRA_RADIUS : radius;
+        return branch() == HeadBranch.OBSIDIAN ? radius + config.radiusObsidianExtra.get() : radius;
     }
 
     private static List<int[]> buildSpiral(int radius) {

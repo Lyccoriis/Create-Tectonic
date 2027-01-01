@@ -123,6 +123,12 @@ public class TServer {
         public final ModConfigSpec.IntValue augerSuPerRpm;
         public final ModConfigSpec.IntValue augerSpeedFactor;
         public final ModConfigSpec.IntValue augerMinInterval;
+        public final ModConfigSpec.IntValue radiusIron;
+        public final ModConfigSpec.IntValue radiusBrass;
+        public final ModConfigSpec.IntValue radiusDiamond;
+        public final ModConfigSpec.IntValue radiusNetherite;
+        public final ModConfigSpec.IntValue radiusCreative;
+        public final ModConfigSpec.IntValue radiusObsidianExtra;
 
         Auger(ModConfigSpec.Builder builder) {
             builder.push("auger");
@@ -135,6 +141,18 @@ public class TServer {
             augerMinInterval = builder
                     .comment("Minimum ticks between auger survey cycles regardless of RPM")
                     .defineInRange("auger_min_interval", 100, 1, Integer.MAX_VALUE);
+            radiusIron = builder.comment("Survey radius in chunks with an iron head.")
+                    .defineInRange("radius_iron", 2, 1, 16);
+            radiusBrass = builder.comment("Survey radius in chunks with a brass head.")
+                    .defineInRange("radius_brass", 3, 1, 16);
+            radiusDiamond = builder.comment("Survey radius in chunks with a diamond head.")
+                    .defineInRange("radius_diamond", 5, 1, 16);
+            radiusNetherite = builder.comment("Survey radius in chunks with a netherite head.")
+                    .defineInRange("radius_netherite", 7, 1, 16);
+            radiusCreative = builder.comment("Survey radius in chunks with a creative head.")
+                    .defineInRange("radius_creative", 10, 1, 16);
+            radiusObsidianExtra = builder.comment("Extra survey radius in chunks of obsidian heads.")
+                    .defineInRange("radius_obsidian_extra", 2, 0, 8);
             builder.pop();
         }
 
