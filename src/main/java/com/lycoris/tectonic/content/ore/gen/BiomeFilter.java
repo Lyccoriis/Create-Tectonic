@@ -16,7 +16,7 @@ public class BiomeFilter {
     private static final float MAX_FACTOR = 8f;
 
     public static Holder<Biome> biomeAt(ServerLevel level, int chunkX, int chunkZ) {
-        return level.getUncachedNoiseBiome(QuartPos.fromBlock(chunkX * 16 + 8), QuartPos.fromBlock(64), QuartPos.fromBlock(chunkZ * 16 + 8));
+        return level.getUncachedNoiseBiome(QuartPos.fromBlock(chunkX * 16 + 8), QuartPos.fromBlock(TConfigs.server().oreGen.biomeSampleY.get()), QuartPos.fromBlock(chunkZ * 16 + 8));
     }
 
     public static BiomeEffect effect(Holder<Biome> biome, OreDefinition def) {

@@ -159,6 +159,7 @@ public class TServer {
     public static class OreGen {
         public final ModConfigSpec.IntValue chunkMinOre;
         public final ModConfigSpec.BooleanValue infiniteVeins;
+        public final ModConfigSpec.IntValue biomeSampleY;
         public final ModConfigSpec.DoubleValue backgroundOreChance;
         public final ModConfigSpec.IntValue regrowthPercent;
         public final ModConfigSpec.IntValue regrowthDays;
@@ -190,6 +191,10 @@ public class TServer {
             infiniteVeins = builder
                     .comment("No vein ever runs out. One ore file can do the same with \"infinite\": true.")
                     .define("infinite_veins", false);
+            biomeSampleY = builder
+                    .comment("Height at which a chunk's biome is read for vein biome rules. Lower it below 0 to match cave biomes.",
+                            "Changing it can move veins in an existing world.")
+                    .defineInRange("biome_sample_y", 64, -2048, 2047);
             backgroundOreChance = builder
                     .comment("Chance from 0 to 1 that a chunk outside all clusters holds any ore.",
                             "0 leaves every such chunk barren, 1 gives each of them ore.")

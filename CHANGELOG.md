@@ -22,6 +22,7 @@
 - Ore files can set their own regrowth.
 - Ore files take junk tags, or an empty list for no junk.
 - Ore files accept item tags and weighted alternative outputs.
+- A server setting picks the height veins read biomes at.
 
 ### Changed
 - Drill goggles say when there is no ore below.
