@@ -1,11 +1,10 @@
 package com.lycoris.tectonic.content.head;
 
-import com.simibubi.create.AllItems;
+import com.lycoris.tectonic.registry.ModTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
@@ -72,10 +71,10 @@ public class DrillHeadItem extends Item {
     @Override
     public boolean isValidRepairItem(ItemStack stack, ItemStack candidate) {
         return switch (headType.spec().tier()) {
-            case IRON -> candidate.is(Items.IRON_INGOT);
-            case BRASS -> AllItems.BRASS_INGOT.isIn(candidate);
-            case DIAMOND -> candidate.is(Items.DIAMOND);
-            case NETHERITE -> candidate.is(Items.NETHERITE_INGOT);
+            case IRON -> candidate.is(ModTags.REPAIRS_IRON_HEADS);
+            case BRASS -> candidate.is(ModTags.REPAIRS_BRASS_HEADS);
+            case DIAMOND -> candidate.is(ModTags.REPAIRS_DIAMOND_HEADS);
+            case NETHERITE -> candidate.is(ModTags.REPAIRS_NETHERITE_HEADS);
             case CREATIVE -> false;
         };
     }

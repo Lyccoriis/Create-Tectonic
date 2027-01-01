@@ -1,7 +1,9 @@
 package com.lycoris.tectonic.content.head;
 
+import com.lycoris.tectonic.registry.ModDataMaps;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +20,9 @@ public record HeadSpec(HeadTier tier, HeadBranch branch) {
     }
 
     public HeadStats stats() {
-        return HeadStatTable.get(this);
+        HeadStats base = HeadStatTable.get(this);
+        HeadData data = BuiltInRegistries.ITEM.wrapAsHolder(HeadItems.head(this)).getData(ModDataMaps.HEAD_STATS);
+        return data == null ? base : data.apply(base);
     }
 
     public String legacyName() {

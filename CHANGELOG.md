@@ -31,6 +31,7 @@
 - A server setting lists where the Red Brass Compass works.
 - A server setting changes vein frequency per dimension.
 - Datapacks can set which fluids fuel the Portable Drill.
+- Datapacks can change every drill head's stats and repair items.
 
 ### Changed
 - Drill goggles say when there is no ore below.

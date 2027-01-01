@@ -19,7 +19,7 @@ public final class HeadItems {
         byTier.sort(Comparator.comparing(type -> type.spec().tier()));
         for (HeadType type : byTier) {
             HEADS.put(type.spec(), items.register("head_" + type.spec().id(),
-                    () -> new DrillHeadItem(properties(type.spec().stats()), type)));
+                    () -> new DrillHeadItem(properties(HeadStatTable.get(type.spec())), type)));
         }
     }
 
