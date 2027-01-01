@@ -27,6 +27,7 @@
 - Server settings for vein grade cutoffs.
 - Server settings for survey auger radius per head.
 - Server settings for pneumatic drill air and Vein Miner limits.
+- A server setting lists where the Red Brass Compass works.
 
 ### Changed
 - Drill goggles say when there is no ore below.

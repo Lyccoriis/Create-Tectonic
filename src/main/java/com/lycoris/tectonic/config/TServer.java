@@ -2,6 +2,8 @@ package com.lycoris.tectonic.config;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import java.util.List;
+
 public class TServer {
     public final Drills drills;
     public final PortableDrill portableDrill;
@@ -189,12 +191,17 @@ public class TServer {
 
     public static class Compass {
         public final ModConfigSpec.IntValue redBrassRange;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> redBrassDimensions;
 
         Compass(ModConfigSpec.Builder builder) {
             builder.push("compass");
             redBrassRange = builder
                     .comment("How far the red brass compass looks for a vein, in chunks.")
                     .defineInRange("red_brass_range", 48, 1, 256);
+            redBrassDimensions = builder
+                    .comment("Dimension ids the red brass compass works in.")
+                    .defineListAllowEmpty("red_brass_dimensions", List.of("minecraft:overworld"), () -> "minecraft:overworld",
+                            value -> value instanceof String);
             builder.pop();
         }
     }

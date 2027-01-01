@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 
@@ -27,7 +26,7 @@ public class RedBrassCompassItem extends Item {
     }
 
     public boolean worksIn(ResourceLocation dimension) {
-        return dimension.equals(Level.OVERWORLD.location());
+        return TConfigs.server().compass.redBrassDimensions.get().contains(dimension.toString());
     }
 
     @Override
