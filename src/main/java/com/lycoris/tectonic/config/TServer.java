@@ -160,6 +160,9 @@ public class TServer {
         public final ModConfigSpec.IntValue chunkMinOre;
         public final ModConfigSpec.BooleanValue infiniteVeins;
         public final ModConfigSpec.IntValue biomeSampleY;
+        public final ModConfigSpec.DoubleValue gradePoorFrom;
+        public final ModConfigSpec.DoubleValue gradeFairFrom;
+        public final ModConfigSpec.DoubleValue gradeGoodFrom;
         public final ModConfigSpec.DoubleValue backgroundOreChance;
         public final ModConfigSpec.IntValue regrowthPercent;
         public final ModConfigSpec.IntValue regrowthDays;
@@ -274,6 +277,15 @@ public class TServer {
             junkWeightGravel = builder.defineInRange("junk_weight_gravel",      30, 0, 1000);
             junkWeightTuff = builder.defineInRange("junk_weight_tuff",        20, 0, 1000);
             junkWeightStone = builder.defineInRange("junk_weight_stone",       10, 0, 1000);
+            builder.pop();
+
+            builder.push("grades");
+            gradePoorFrom = builder.comment("Yield chance from which a chunk reads as poor instead of trace.")
+                    .defineInRange("grade_poor_from", 0.2, 0.0, 1.0);
+            gradeFairFrom = builder.comment("Yield chance from which a chunk reads as fair.")
+                    .defineInRange("grade_fair_from", 0.4, 0.0, 1.0);
+            gradeGoodFrom = builder.comment("Yield chance from which a chunk reads as good.")
+                    .defineInRange("grade_good_from", 0.65, 0.0, 1.0);
             builder.pop();
 
             builder.push("tier_thresholds");
