@@ -28,6 +28,7 @@
 - Server settings for survey auger radius per head.
 - Server settings for pneumatic drill air and Vein Miner limits.
 - A server setting lists where the Red Brass Compass works.
+- A server setting changes vein frequency per dimension.
 
 ### Changed
 - Drill goggles say when there is no ore below.

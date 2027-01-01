@@ -14,6 +14,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
+import org.apache.commons.lang3.math.NumberUtils;
 
 import java.util.Comparator;
 import java.util.List;
@@ -43,6 +44,7 @@ public final class OreLayout {
     private long seed;
     private SimplexNoise noise;
     private float reach;
+    private double presence;
 
     private record Cell(long key, OreDefinition ore, BiomeEffect effect, float baseRadius,
                         int pool, int edgeX, int edgeZ) {}
@@ -51,7 +53,7 @@ public final class OreLayout {
 
     private record Settings(OreTable table, double threshold, double amplitude, double scale,
                             double rarity, double size, double reserve, double dominance,
-                            int chunkMinOre, double backgroundChance, long salt) {
+                            int chunkMinOre, double backgroundChance, long salt, List<String> density) {
         static Settings read() {
             TServer.OreGen config = TConfigs.server().oreGen;
             return new Settings(OreTable.server(), config.motherThreshold.get(),
@@ -59,7 +61,7 @@ public final class OreLayout {
                     config.biomeRarityIntensity.get(), config.biomeSizeIntensity.get(),
                     config.biomeReserveIntensity.get(), config.biomeDominanceIntensity.get(),
                     config.chunkMinOre.get(), config.backgroundOreChance.get(),
-                    config.layoutSalt.get());
+                    config.layoutSalt.get(), List.copyOf(config.dimensionDensity.get()));
         }
     }
 
@@ -90,7 +92,7 @@ public final class OreLayout {
     public Placement motherOf(int gx, int gz) {
         if (table.isEmpty()) return Placement.NONE;
         long cellKey = ChunkPos.asLong(gx, gz);
-        if (unit(hash(seed, cellKey, SALT_PRESENCE)) >= Math.min(1.0, settings.threshold * 16)) return Placement.NONE;
+        if (unit(hash(seed, cellKey, SALT_PRESENCE)) >= presence) return Placement.NONE;
         long jitter = hash(seed, cellKey, SALT_JITTER);
         int mx = gx * CELL + Math.floorMod(jitter, CELL);
         int mz = gz * CELL + Math.floorMod(jitter >>> 32, CELL);
@@ -107,6 +109,7 @@ public final class OreLayout {
         if (now.equals(settings)) return;
         settings = now;
         ResourceLocation dimension = level.dimension().location();
+        presence = Math.min(1.0, now.threshold * 16 * density(now.density, dimension));
         table = now.table.forDimension(dimension);
         seed = mix(level.getSeed() ^ mix(dimension.toString().hashCode()) ^ now.salt);
         noise = new SimplexNoise(RandomSource.create(hash(seed, 0L, SALT_NOISE)));
@@ -118,6 +121,16 @@ public final class OreLayout {
         reach = Math.max(1f, widest + (float) now.amplitude);
         cells.clear();
         chunks.clear();
+    }
+
+    private static double density(List<String> entries, ResourceLocation dimension) {
+        for (String entry : entries) {
+            String[] parts = entry.split("=", 2);
+            if (parts.length == 2 && parts[0].trim().equals(dimension.toString())) {
+                return Math.max(0, NumberUtils.toDouble(parts[1].trim(), 1));
+            }
+        }
+        return 1;
     }
 
     private String saltName(OreDefinition def) {
@@ -132,7 +145,6 @@ public final class OreLayout {
     private Placement compute(int cx, int cz) {
         if (table.isEmpty()) return Placement.NONE;
         int span = (int) Math.ceil(reach);
-        double presence = Math.min(1.0, settings.threshold * 16);
         Cell best = null;
         double bestScore = 0;
         double bestDist = 0;
