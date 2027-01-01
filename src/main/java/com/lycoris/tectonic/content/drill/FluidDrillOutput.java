@@ -38,7 +38,7 @@ public class FluidDrillOutput extends SmartFluidTankBehaviour implements DrillOu
         if (!(output instanceof OreOutput.Fluid ore) || units <= 0) return false;
         Optional<Fluid> fluid = BuiltInRegistries.FLUID.getOptional(ore.id());
         if (fluid.isEmpty()) return false;
-        int amount = ore.mbPerOperation() * units;
+        int amount = (int) Math.min((long) ore.mbPerOperation() * units, getPrimaryHandler().getTankCapacity(0));
         FluidStack stack = new FluidStack(fluid.get(), amount);
         return getPrimaryHandler().fill(stack, simulate ? FluidAction.SIMULATE : FluidAction.EXECUTE) == amount;
     }

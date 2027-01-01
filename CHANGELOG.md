@@ -8,6 +8,7 @@
 - One broken ore file no longer breaks a datapack reload.
 - Ore files with unknown items or tiers are skipped.
 - Two ore files can share one item as rich and poor veins.
+- Fluid veins with huge yields fill the tank instead of stalling.
 
 ### Added
 - Create Tectonic has its own creative tab with named sections.
