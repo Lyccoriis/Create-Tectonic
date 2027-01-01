@@ -9,6 +9,7 @@ public class TServer {
     public final OreGen oreGen;
     public final Compass compass;
     public final Compendium compendium;
+    public final PneumaticDrill pneumaticDrill;
     public final ModConfigSpec.BooleanValue debug;
 
     TServer(ModConfigSpec.Builder builder) {
@@ -18,9 +19,33 @@ public class TServer {
         oreGen = new OreGen(builder);
         compass = new Compass(builder);
         compendium = new Compendium(builder);
+        pneumaticDrill = new PneumaticDrill(builder);
         debug = builder
                 .comment("Print drill debug messages to chat and the log.")
                 .define("debug", false);
+    }
+
+    public static class PneumaticDrill {
+        public final ModConfigSpec.IntValue airBuffer;
+        public final ModConfigSpec.IntValue airPerBlock;
+        public final ModConfigSpec.IntValue veinMinerFirst;
+        public final ModConfigSpec.IntValue veinMinerSecond;
+        public final ModConfigSpec.IntValue veinMinerThird;
+
+        PneumaticDrill(ModConfigSpec.Builder builder) {
+            builder.push("pneumatic_drill");
+            airBuffer = builder.comment("Air the pneumatic drill holds on its own, in mB.")
+                    .defineInRange("air_buffer", 250, 1, 100000);
+            airPerBlock = builder.comment("Air used for each block mined, in mB of buffer or units of backtank air.")
+                    .defineInRange("air_per_block", 1, 0, 1000);
+            veinMinerFirst = builder.comment("Most blocks Vein Miner I breaks at once.")
+                    .defineInRange("vein_miner_blocks_1", 16, 1, 1024);
+            veinMinerSecond = builder.comment("Most blocks Vein Miner II breaks at once.")
+                    .defineInRange("vein_miner_blocks_2", 32, 1, 1024);
+            veinMinerThird = builder.comment("Most blocks Vein Miner III and above breaks at once.")
+                    .defineInRange("vein_miner_blocks_3", 64, 1, 1024);
+            builder.pop();
+        }
     }
 
     public static class Compendium {

@@ -35,9 +35,9 @@ final class PneumaticDrillTooltip implements TooltipModifier {
                         .withStyle(ChatFormatting.GRAY);
         tooltip.add(TooltipText.colored(ChatFormatting.GRAY, "pneumatic.head").append(head));
 
-        int buffer = stack.getOrDefault(ModDataComponents.DRILL_AIR.get(), BacktankHelper.DRILL_BUFFER_MAX);
+        int buffer = BacktankHelper.getBufferAir(stack);
         tooltip.add(TooltipText.colored(ChatFormatting.GRAY, "pneumatic.air")
-                .append(Component.literal(buffer + " / " + BacktankHelper.DRILL_BUFFER_MAX + " mB")
+                .append(Component.literal(buffer + " / " + BacktankHelper.bufferMax() + " mB")
                         .withStyle(ChatFormatting.GRAY)));
 
         if (headTypeName == null) return;

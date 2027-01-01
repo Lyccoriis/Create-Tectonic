@@ -26,6 +26,7 @@
 - A server setting picks the height veins read biomes at.
 - Server settings for vein grade cutoffs.
 - Server settings for survey auger radius per head.
+- Server settings for pneumatic drill air and Vein Miner limits.
 
 ### Changed
 - Drill goggles say when there is no ore below.

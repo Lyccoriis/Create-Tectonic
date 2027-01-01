@@ -1,5 +1,6 @@
 package com.lycoris.tectonic.content.pneumatics;
 
+import com.lycoris.tectonic.config.TConfigs;
 import com.lycoris.tectonic.CreateTectonic;
 import com.lycoris.tectonic.content.head.HeadStats.PneumaticStats;
 import com.lycoris.tectonic.content.head.HeadBranch;
@@ -74,9 +75,9 @@ public class PneumaticDrillEvents {
 
         if (veinLevel > 0 && state.is(Tags.Blocks.ORES)) {
             int maxBlocks = switch (veinLevel) {
-                case 1 -> 16;
-                case 2 -> 32;
-                default -> 64;
+                case 1 -> TConfigs.server().pneumaticDrill.veinMinerFirst.get();
+                case 2 -> TConfigs.server().pneumaticDrill.veinMinerSecond.get();
+                default -> TConfigs.server().pneumaticDrill.veinMinerThird.get();
             };
 
             PneumaticStats stats = PneumaticDrillPerks.statsOf(headTypeName);
@@ -160,7 +161,7 @@ public class PneumaticDrillEvents {
         if (!(stack.getItem() instanceof PneumaticDrillItem)) return;
 
         int currentBuffer = BacktankHelper.getBufferAir(stack);
-        if (currentBuffer >= BacktankHelper.DRILL_BUFFER_MAX) return;
+        if (currentBuffer >= BacktankHelper.bufferMax()) return;
 
         List<ItemStack> backtanks = BacktankUtil.getAllWithAir(player);
         if (backtanks.isEmpty()) return;

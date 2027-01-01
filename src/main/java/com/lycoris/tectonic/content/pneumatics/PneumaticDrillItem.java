@@ -161,8 +161,8 @@ public class PneumaticDrillItem extends Item {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        int air = stack.getOrDefault(ModDataComponents.DRILL_AIR.get(), BacktankHelper.DRILL_BUFFER_MAX);
-        return Math.round(13.0F * Mth.clamp((float) air / BacktankHelper.DRILL_BUFFER_MAX, 0.0F, 1.0F));
+        int air = BacktankHelper.getBufferAir(stack);
+        return Math.round(13.0F * Mth.clamp((float) air / BacktankHelper.bufferMax(), 0.0F, 1.0F));
     }
 
     @Override
