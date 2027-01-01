@@ -50,6 +50,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.Map;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
@@ -266,6 +267,24 @@ public class TectonicJEIPlugin implements IModPlugin {
                     });
         }
 
+        private static Component dimensionLabel(List<ResourceLocation> dimensions) {
+            if (dimensions.stream().allMatch(OVERWORLD::equals)) {
+                return Component.translatable("create_tectonic.jei.dimension.overworld");
+            }
+            if (dimensions.stream().allMatch(NETHER::equals)) {
+                return Component.translatable("create_tectonic.jei.dimension.nether");
+            }
+            if (dimensions.size() == 2 && dimensions.contains(OVERWORLD) && dimensions.contains(NETHER)) {
+                return Component.translatable("create_tectonic.jei.dimension.both");
+            }
+            return Component.literal(dimensions.stream().map(ResourceLocation::toString).collect(Collectors.joining(", ")));
+        }
+
+        private static int dimensionColor(List<ResourceLocation> dimensions) {
+            if (dimensions.stream().allMatch(OVERWORLD::equals)) return 0x1A7330;
+            return dimensions.stream().allMatch(NETHER::equals) ? 0xAA3300 : 0x555555;
+        }
+
         @Override
         public void draw(OreDefinition recipe, IRecipeSlotsView recipeSlotsView,
                          GuiGraphics guiGraphics, double mouseX, double mouseY) {
@@ -285,19 +304,7 @@ public class TectonicJEIPlugin implements IModPlugin {
 
             guiGraphics.fill(5, 35, WIDTH - 5, 36, 0xFF999999);
 
-            String dimKey;
-            int dimColor;
-            if (recipe.dimensions().isEmpty()) {
-                dimKey = "any"; dimColor = 0x555555;
-            } else if (recipe.isNetherOnly()) {
-                dimKey = "nether"; dimColor = 0xAA3300;
-            } else if (recipe.dimensions().contains(OVERWORLD)
-                    && !recipe.dimensions().contains(NETHER)) {
-                dimKey = "overworld"; dimColor = 0x1A7330;
-            } else {
-                dimKey = "both"; dimColor = 0x555555;
-            }
-            guiGraphics.drawString(font, Component.translatable("create_tectonic.jei.dimension." + dimKey), 5, 41, dimColor, false);
+            guiGraphics.drawString(font, dimensionLabel(recipe.dimensions()), 5, 41, dimensionColor(recipe.dimensions()), false);
 
             guiGraphics.drawString(font,
                     Component.translatable("create_tectonic.jei.reserve", recipe.minReserve(), recipe.maxReserve()),
