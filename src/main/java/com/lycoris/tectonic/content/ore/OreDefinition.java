@@ -2,6 +2,7 @@ package com.lycoris.tectonic.content.ore;
 
 import com.lycoris.tectonic.content.head.HeadTier;
 import io.netty.handler.codec.DecoderException;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -82,7 +83,16 @@ public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWei
         buf.writeResourceLocation(def.key);
         buf.writeBoolean(def.isFluid());
         buf.writeResourceLocation(def.id());
-        if (def.isFluid()) buf.writeVarInt(def.mbPerOperation());
+        if (def.output instanceof OreOutput.Item item) {
+            writeItem(buf, item);
+            buf.writeVarInt(item.alternatives().size());
+            item.alternatives().forEach(other -> {
+                buf.writeResourceLocation(other.id());
+                writeItem(buf, other);
+            });
+        } else {
+            buf.writeVarInt(def.mbPerOperation());
+        }
         buf.writeVarInt(def.spawnWeight);
         buf.writeVarInt(def.clusterSize);
         buf.writeVarInt(def.minReserve);
@@ -119,7 +129,7 @@ public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWei
         ResourceLocation id = buf.readResourceLocation();
         OreOutput output = fluid
                 ? new OreOutput.Fluid(id, buf.readVarInt())
-                : new OreOutput.Item(id);
+                : readItems(buf, id);
         int spawnWeight = buf.readVarInt();
         int clusterSize = buf.readVarInt();
         int minReserve = buf.readVarInt();
@@ -145,6 +155,28 @@ public record OreDefinition(ResourceLocation key, OreOutput output, int spawnWei
         return new OreDefinition(key, output, spawnWeight, clusterSize, minReserve, maxReserve,
                 depletionRate, head, dimensions, bonuses, blacklist, drops,
                 readList(buf, FriendlyByteBuf::readUtf), buf.readBoolean(), buf.readVarInt(), buf.readVarInt());
+    }
+
+    private static void writeItem(RegistryFriendlyByteBuf buf, OreOutput.Item item) {
+        buf.writeVarInt(item.count());
+        DataComponentPatch.STREAM_CODEC.encode(buf, item.components());
+        buf.writeVarInt(item.weight());
+    }
+
+    private static OreOutput.Item readItem(RegistryFriendlyByteBuf buf, ResourceLocation id, List<OreOutput.Item> alternatives) {
+        return new OreOutput.Item(id, buf.readVarInt(), DataComponentPatch.STREAM_CODEC.decode(buf),
+                buf.readVarInt(), alternatives);
+    }
+
+    private static OreOutput.Item readItems(RegistryFriendlyByteBuf buf, ResourceLocation id) {
+        int count = buf.readVarInt();
+        DataComponentPatch components = DataComponentPatch.STREAM_CODEC.decode(buf);
+        int weight = buf.readVarInt();
+        int size = buf.readVarInt();
+        if (size > MAX_LIST_SIZE) throw new DecoderException("Ore list too large: " + size);
+        List<OreOutput.Item> alternatives = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) alternatives.add(readItem(buf, buf.readResourceLocation(), List.of()));
+        return new OreOutput.Item(id, count, components, weight, alternatives);
     }
 
     private static <T> void writeList(FriendlyByteBuf buf, List<T> list,

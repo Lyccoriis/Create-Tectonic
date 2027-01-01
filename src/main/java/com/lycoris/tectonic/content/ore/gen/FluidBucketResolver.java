@@ -2,6 +2,7 @@ package com.lycoris.tectonic.content.ore.gen;
 
 import com.lycoris.tectonic.CreateTectonic;
 import com.lycoris.tectonic.content.ore.OreDefinition;
+import com.lycoris.tectonic.content.ore.OreOutput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -35,7 +36,6 @@ public final class FluidBucketResolver {
 
     public static ItemStack getDisplayStack(OreDefinition entry) {
         if (entry.isFluid()) return getBucketStack(entry.id().toString());
-        if (!BuiltInRegistries.ITEM.containsKey(entry.id())) return ItemStack.EMPTY;
-        return new ItemStack(BuiltInRegistries.ITEM.get(entry.id()));
+        return entry.output() instanceof OreOutput.Item item ? item.stack().copyWithCount(1) : ItemStack.EMPTY;
     }
 }

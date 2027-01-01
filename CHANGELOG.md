@@ -19,6 +19,7 @@
 - Ore files and one server setting make veins endless.
 - Ore files can set their own regrowth.
 - Ore files take junk tags, or an empty list for no junk.
+- Ore files accept item tags and weighted alternative outputs.
 
 ### Changed
 - Drill goggles say when there is no ore below.

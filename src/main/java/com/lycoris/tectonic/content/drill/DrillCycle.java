@@ -115,6 +115,7 @@ public final class DrillCycle {
 
     private static int mine(ServerLevel level, Placement placement, OreOutput ore,
                             DrillOutput output, int units, int cost) {
+        if (ore instanceof OreOutput.Item item) ore = item.pick(level.random);
         while (units > 1 && !output.insert(ore, units, true)) units--;
         if (!output.insert(ore, units, true)) return 0;
         if (cost > 0 && OreDeposits.reserve(level, placement) <= 0) return 0;
@@ -130,7 +131,7 @@ public final class DrillCycle {
         if (drop == null) return 0;
         ResourceLocation id = drop.startsWith("#") ? fromTag(drop.substring(1), random) : ResourceLocation.tryParse(drop);
         if (id == null) return 0;
-        return output.insert(new OreOutput.Item(id), 1, false) ? 1 : 0;
+        return output.insert(OreOutput.Item.of(id), 1, false) ? 1 : 0;
     }
 
     private static ResourceLocation fromTag(String tag, RandomSource random) {

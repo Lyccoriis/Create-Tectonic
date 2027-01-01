@@ -20,7 +20,6 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RangedWrapper;
 
-import java.util.Optional;
 import java.util.function.IntSupplier;
 
 public class ItemDrillOutput extends BlockEntityBehaviour implements DrillOutput {
@@ -59,15 +58,16 @@ public class ItemDrillOutput extends BlockEntityBehaviour implements DrillOutput
     @Override
     public boolean insert(OreOutput output, int units, boolean simulate) {
         if (!(output instanceof OreOutput.Item ore)) return false;
-        Optional<Item> item = BuiltInRegistries.ITEM.getOptional(ore.id());
-        if (item.isEmpty() || units <= 0) return false;
+        if (!BuiltInRegistries.ITEM.containsKey(ore.id()) || units <= 0) return false;
         fitToConfig();
         IItemHandlerModifiable open = openSlots();
         ItemStackHandler scratch = new ItemStackHandler(open.getSlots());
         for (int slot = 0; slot < open.getSlots(); slot++) {
             scratch.setStackInSlot(slot, open.getStackInSlot(slot).copy());
         }
-        return stackInto(scratch, item.get(), units) && (simulate || stackInto(open, item.get(), units));
+        ItemStack stack = ore.stack();
+        int total = units * ore.count();
+        return stackInto(scratch, stack, total) && (simulate || stackInto(open, stack, total));
     }
 
     private IItemHandlerModifiable openSlots() {
@@ -98,10 +98,10 @@ public class ItemDrillOutput extends BlockEntityBehaviour implements DrillOutput
         if (!blockEntity.getLevel().isClientSide) fitToConfig();
     }
 
-    private static boolean stackInto(IItemHandler target, Item item, int units) {
-        int left = units;
+    private static boolean stackInto(IItemHandler target, ItemStack template, int total) {
+        int left = total;
         while (left > 0) {
-            ItemStack stack = new ItemStack(item, Math.min(left, item.getDefaultMaxStackSize()));
+            ItemStack stack = template.copyWithCount(Math.min(left, template.getMaxStackSize()));
             left -= stack.getCount();
             if (!ItemHandlerHelper.insertItemStacked(target, stack, false).isEmpty()) return false;
         }

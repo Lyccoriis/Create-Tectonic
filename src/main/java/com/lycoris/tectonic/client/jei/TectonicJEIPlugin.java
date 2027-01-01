@@ -9,12 +9,14 @@ import com.lycoris.tectonic.content.head.HeadSpec;
 import com.lycoris.tectonic.content.head.HeadTier;
 import com.lycoris.tectonic.content.ore.ClientOreTable;
 import com.lycoris.tectonic.content.ore.OreDefinition;
+import com.lycoris.tectonic.content.ore.OreOutput;
 import com.lycoris.tectonic.content.ore.OreTableLoader;
 import com.lycoris.tectonic.content.ore.gen.FluidBucketResolver;
 import com.lycoris.tectonic.foundation.TextUtil;
 import com.lycoris.tectonic.registry.ModBlocks;
 import com.lycoris.tectonic.registry.ModDataComponents;
 import com.lycoris.tectonic.registry.ModItems;
+import com.mojang.serialization.JsonOps;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.VanillaTypes;
@@ -49,6 +51,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import net.neoforged.neoforge.common.conditions.ICondition;
 
 @JeiPlugin
 public class TectonicJEIPlugin implements IModPlugin {
@@ -194,7 +197,7 @@ public class TectonicJEIPlugin implements IModPlugin {
                     if (obj == null || (!obj.has("item") && !obj.has("fluid"))) continue;
                     if (OreTableLoader.CONDITION_KEYS.stream().anyMatch(obj::has)) continue;
 
-                    OreDefinition parsed = OreTableLoader.parse(obj, id);
+                    OreDefinition parsed = OreTableLoader.parse(obj, id, ICondition.IContext.EMPTY, JsonOps.INSTANCE);
                     if (parsed != null) entries.add(parsed);
                 } catch (Exception e) {
                     CreateTectonic.LOGGER.debug("[Tectonic] JEI fallback: skipping {}: {}",
@@ -252,7 +255,7 @@ public class TectonicJEIPlugin implements IModPlugin {
                     .addItemStack(reserveStack(recipe));
 
             builder.addSlot(RecipeIngredientRole.OUTPUT, 138, 5)
-                    .addItemStack(displayStack);
+                    .addItemStacks(recipe.output() instanceof OreOutput.Item item ? item.stacks() : List.of(displayStack));
 
             ItemStack headStack = getHeadStack(recipe.requiredHead());
             builder.addSlot(RecipeIngredientRole.CATALYST, 5, 78)

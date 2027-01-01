@@ -4,19 +4,25 @@ import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.mojang.serialization.DynamicOps;
 import com.lycoris.tectonic.CreateTectonic;
 import com.lycoris.tectonic.content.head.HeadTier;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.conditions.ConditionalOps;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -28,11 +34,13 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
 
     private static final Gson GSON = new Gson();
     private static final int MAX_CLUSTER_SIZE = 64;
+    private static final List<String> TAG_NAMESPACES = List.of("minecraft", "create");
     private static final Set<String> ORE_KEYS = Set.of("enabled", "conditions", ConditionalOps.DEFAULT_CONDITIONS_KEY,
             "item", "fluid", "mb_per_operation", "spawn_weight", "cluster_size", "min_reserve", "max_reserve",
             "depletion_rate", "required_head", "dimensions", "biome_bonuses", "biome_blacklist", "junk_drops",
             "name_prefixes", "infinite",
-            "regrowth_percent", "regrowth_days");
+            "regrowth_percent", "regrowth_days",
+            "count", "components", "weight", "alternatives");
     private static final Set<String> BONUS_KEYS =
             Set.of("tag", "biome", "rarity", "size", "reserve", "dominance", "multiplier");
 
@@ -67,7 +75,7 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
                     continue;
                 }
 
-                OreDefinition parsed = parse(obj, id);
+                OreDefinition parsed = parse(obj, id, getContext(), makeConditionalOps());
 
                 list.add(parsed);
                 CreateTectonic.LOGGER.debug("[Tectonic] Loaded ore entry: {}", parsed);
@@ -85,7 +93,8 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
                 table.all().size(), itemCount, fluidCount);
     }
 
-    public static OreDefinition parse(JsonObject obj, ResourceLocation fileId) {
+    public static OreDefinition parse(JsonObject obj, ResourceLocation fileId, ICondition.IContext context,
+                                      DynamicOps<JsonElement> ops) {
         boolean hasItem  = obj.has("item");
         boolean hasFluid = obj.has("fluid");
 
@@ -98,7 +107,7 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
         OreOutput output = hasFluid
                 ? new OreOutput.Fluid(registered(obj.get("fluid").getAsString(), BuiltInRegistries.FLUID),
                         atLeast(obj, "mb_per_operation", 250, 1))
-                : new OreOutput.Item(registered(obj.get("item").getAsString(), BuiltInRegistries.ITEM));
+                : itemOutput(obj, alternatives(obj, context, ops), context, ops);
 
         int spawnWeight    = atLeast(obj, "spawn_weight", 10, 0);
         int clusterSize    = atLeast(obj, "cluster_size", 5, 1);
@@ -160,6 +169,43 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
                 GsonHelper.getAsBoolean(obj, "infinite", false),
                 obj.has("regrowth_percent") ? atLeast(obj, "regrowth_percent", 0, 0) : -1,
                 obj.has("regrowth_days") ? atLeast(obj, "regrowth_days", 1, 1) : -1);
+    }
+
+    private static List<OreOutput.Item> alternatives(JsonObject obj, ICondition.IContext context,
+                                                     DynamicOps<JsonElement> ops) {
+        List<OreOutput.Item> others = new ArrayList<>();
+        if (obj.has("alternatives")) {
+            for (JsonElement other : obj.getAsJsonArray("alternatives")) {
+                others.add(itemOutput(other.getAsJsonObject(), List.of(), context, ops));
+            }
+        }
+        return others;
+    }
+
+    private static OreOutput.Item itemOutput(JsonObject obj, List<OreOutput.Item> alternatives,
+                                             ICondition.IContext context, DynamicOps<JsonElement> ops) {
+        DataComponentPatch components = obj.has("components")
+                ? DataComponentPatch.CODEC.parse(ops, obj.get("components")).getOrThrow(JsonParseException::new)
+                : DataComponentPatch.EMPTY;
+        int count = atLeast(obj, "count", 1, 1);
+        if (count > Item.ABSOLUTE_MAX_STACK_SIZE) throw new JsonParseException("'count' is above " + Item.ABSOLUTE_MAX_STACK_SIZE);
+        return new OreOutput.Item(item(obj.get("item").getAsString(), context), count, components,
+                atLeast(obj, "weight", 1, 0), alternatives);
+    }
+
+    private static ResourceLocation item(String name, ICondition.IContext context) {
+        if (!name.startsWith("#")) return registered(name, BuiltInRegistries.ITEM);
+        ResourceLocation tag = ResourceLocation.tryParse(name.substring(1));
+        if (tag == null) throw new JsonParseException("invalid tag '" + name + "'");
+        return context.getTag(TagKey.create(Registries.ITEM, tag)).stream()
+                .map(holder -> BuiltInRegistries.ITEM.getKey(holder.value()))
+                .min(Comparator.comparingInt(OreTableLoader::tagRank).thenComparing(Comparator.naturalOrder()))
+                .orElseThrow(() -> new JsonParseException("empty item tag '" + name + "'"));
+    }
+
+    private static int tagRank(ResourceLocation id) {
+        int rank = TAG_NAMESPACES.indexOf(id.getNamespace());
+        return rank < 0 ? TAG_NAMESPACES.size() : rank;
     }
 
     private static OreDefinition.BiomeBonus parseBonus(JsonObject bo, ResourceLocation fileId) {
