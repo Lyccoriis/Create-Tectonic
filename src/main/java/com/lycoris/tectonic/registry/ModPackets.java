@@ -25,7 +25,7 @@ import net.neoforged.neoforge.network.handling.DirectionalPayloadHandler;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public class ModPackets {
-    public static final String VERSION = "14";
+    public static final String VERSION = "15";
 
     @SubscribeEvent
     public static void register(RegisterPayloadHandlersEvent event) {
