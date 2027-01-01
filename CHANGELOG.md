@@ -30,6 +30,7 @@
 - Server settings for pneumatic drill air and Vein Miner limits.
 - A server setting lists where the Red Brass Compass works.
 - A server setting changes vein frequency per dimension.
+- Datapacks can set which fluids fuel the Portable Drill.
 
 ### Changed
 - Drill goggles say when there is no ore below.

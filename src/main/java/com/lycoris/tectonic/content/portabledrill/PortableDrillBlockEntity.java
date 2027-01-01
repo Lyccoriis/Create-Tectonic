@@ -13,6 +13,7 @@ import com.lycoris.tectonic.content.ore.OreDefinition;
 import com.lycoris.tectonic.content.ore.OreDeposits;
 import com.lycoris.tectonic.content.ore.gen.Placement;
 import com.lycoris.tectonic.content.ore.gen.YieldCalculator;
+import com.lycoris.tectonic.registry.ModDataMaps;
 import com.lycoris.tectonic.registry.ModBlockEntities;
 import com.lycoris.tectonic.registry.ModBlocks;
 import com.lycoris.tectonic.registry.ModSounds;
@@ -38,7 +39,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -129,7 +129,7 @@ public class PortableDrillBlockEntity extends SmartBlockEntity implements IHaveG
         if (status != DrillStatus.WORKING) return;
 
         float share = speedShare();
-        lavaDebt += config().lavaPerTick.get() * share;
+        lavaDebt += config().lavaPerTick.get() * share * fuelRate();
         int burn = (int) lavaDebt;
         if (burn > 0) {
             lavaDebt -= burn;
@@ -145,6 +145,15 @@ public class PortableDrillBlockEntity extends SmartBlockEntity implements IHaveG
         DrillCycle.run(serverLevel, new ChunkPos(worldPosition), head, output);
         wear(head);
         setChanged();
+    }
+
+    private float fuelRate() {
+        DrillFuel fuel = fuelOf(lava.getFluid());
+        return fuel == null ? 1 : fuel.rate();
+    }
+
+    private static DrillFuel fuelOf(FluidStack stack) {
+        return stack.getFluidHolder().getData(ModDataMaps.PORTABLE_DRILL_FUEL);
     }
 
     private void wear(ItemStack head) {
@@ -374,7 +383,7 @@ public class PortableDrillBlockEntity extends SmartBlockEntity implements IHaveG
 
     private final class LavaTank extends FluidTank {
         LavaTank() {
-            super(12000, fluid -> fluid.getFluid().isSame(Fluids.LAVA));
+            super(12000, fluid -> fuelOf(fluid) != null);
         }
 
         @Override

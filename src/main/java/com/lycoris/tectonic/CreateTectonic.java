@@ -18,6 +18,7 @@ import com.lycoris.tectonic.registry.ModCreativeTab;
 import com.lycoris.tectonic.registry.ModDataComponents;
 import com.lycoris.tectonic.registry.ModItems;
 import com.lycoris.tectonic.registry.ModMenuTypes;
+import com.lycoris.tectonic.registry.ModDataMaps;
 import com.lycoris.tectonic.registry.ModPackets;
 import com.lycoris.tectonic.registry.ModSounds;
 import com.mojang.logging.LogUtils;
@@ -64,6 +65,7 @@ public class CreateTectonic {
         ModCreativeTab.TABS.register(modEventBus);
         ModMenuTypes.MENU_TYPES.register(modEventBus);
         modEventBus.addListener(ModPackets::register);
+        modEventBus.addListener(ModDataMaps::register);
         ModDataComponents.DATA_COMPONENTS.register(modEventBus);
         ModSounds.SOUND_EVENTS.register(modEventBus);
 
