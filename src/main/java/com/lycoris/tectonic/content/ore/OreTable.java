@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.TreeMap;
 
 public final class OreTable {
     public static final OreTable EMPTY = new OreTable(List.of());
@@ -16,7 +17,13 @@ public final class OreTable {
     private final Map<ResourceLocation, List<OreDefinition>> byDimension;
     private final Map<ResourceLocation, OreDefinition> byId;
 
+    private final Map<ResourceLocation, String> skipped;
+
     public OreTable(List<OreDefinition> all) {
+        this(all, Map.of());
+    }
+
+    public OreTable(List<OreDefinition> all, Map<ResourceLocation, String> skipped) {
         Map<ResourceLocation, List<OreDefinition>> dimensions = new HashMap<>();
         Map<ResourceLocation, OreDefinition> ids = new HashMap<>();
         for (OreDefinition def : all) {
@@ -30,6 +37,11 @@ public final class OreTable {
         this.all = List.copyOf(all);
         this.byDimension = Map.copyOf(frozen);
         this.byId = Map.copyOf(ids);
+        this.skipped = new TreeMap<>(skipped);
+    }
+
+    public Map<ResourceLocation, String> skipped() {
+        return skipped;
     }
 
     public List<OreDefinition> all() {

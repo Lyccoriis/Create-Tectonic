@@ -26,6 +26,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 
 public class OreTableLoader extends SimpleJsonResourceReloadListener {
     public static final String FOLDER = "tectonic_ores";
@@ -53,6 +54,7 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
                          ResourceManager manager,
                          ProfilerFiller profiler) {
         List<OreDefinition> list = new ArrayList<>();
+        Map<ResourceLocation, String> skipped = new TreeMap<>();
 
         for (Map.Entry<ResourceLocation, JsonElement> entry : objects.entrySet()) {
             ResourceLocation id = entry.getKey();
@@ -60,6 +62,7 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
 
             if (!element.isJsonObject()) {
                 CreateTectonic.LOGGER.warn("[Tectonic] Skipping non-object ore entry: {}", id);
+                skipped.put(id, "not a JSON object");
                 continue;
             }
 
@@ -68,10 +71,12 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
             try {
                 if (obj.has("enabled") && !obj.get("enabled").getAsBoolean()) {
                     CreateTectonic.LOGGER.debug("[Tectonic] Skipping {} (disabled)", id);
+                    skipped.put(id, "disabled");
                     continue;
                 }
                 if (!conditionsMet(obj)) {
                     CreateTectonic.LOGGER.debug("[Tectonic] Skipping {} (conditions not met)", id);
+                    skipped.put(id, "conditions not met");
                     continue;
                 }
 
@@ -81,10 +86,11 @@ public class OreTableLoader extends SimpleJsonResourceReloadListener {
                 CreateTectonic.LOGGER.debug("[Tectonic] Loaded ore entry: {}", parsed);
             } catch (Exception e) {
                 CreateTectonic.LOGGER.error("[Tectonic] Skipping ore entry {}: {}", id, e.getMessage());
+                skipped.put(id, String.valueOf(e.getMessage()));
             }
         }
 
-        OreTable table = new OreTable(list);
+        OreTable table = new OreTable(list, skipped);
         OreTable.setServer(table);
 
         long fluidCount = table.all().stream().filter(OreDefinition::isFluid).count();

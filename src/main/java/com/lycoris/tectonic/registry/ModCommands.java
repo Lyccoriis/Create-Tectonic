@@ -31,6 +31,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
 
 public class ModCommands {
     private static final String CHUNK_KEY = "command.create_tectonic.chunk.";
@@ -160,10 +161,24 @@ public class ModCommands {
                                 )
                         )
 
+                        .then(Commands.literal("ores")
+                                .executes(ctx -> listOres(ctx.getSource()))
+                        )
+
                         .then(Commands.literal("populate")
                                 .executes(ctx -> populate(ctx.getSource().getPlayerOrException()))
                         )
         );
+    }
+
+    private static int listOres(CommandSourceStack source) {
+        OreTable table = OreTable.server();
+        String loaded = table.all().stream().map(def -> def.id().toString()).sorted().collect(Collectors.joining(", "));
+        source.sendSuccess(() -> Component.translatable("command.create_tectonic.ores.loaded",
+                table.all().size(), loaded), false);
+        table.skipped().forEach((id, reason) -> source.sendSuccess(() -> Component.translatable(
+                "command.create_tectonic.ores.skipped", id.toString(), reason), false));
+        return table.all().size();
     }
 
     private static void say(ServerPlayer player, String key, Object... args) {
