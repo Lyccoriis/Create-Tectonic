@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
@@ -85,65 +86,32 @@ public class PneumaticDrillItem extends Item {
 
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
-        String typeName = stack.get(ModDataComponents.PNEUMATIC_DRILL_HEAD.get());
-        if (typeName == null) return 1.0F;
-        if (!state.is(BlockTags.MINEABLE_WITH_PICKAXE)) return 1.0F;
-
-        int tierLevel = getTierLevel(typeName);
-
-        if (state.is(BlockTags.NEEDS_DIAMOND_TOOL) && tierLevel < 3) return 1.0F;
-        if (state.is(BlockTags.NEEDS_IRON_TOOL) && tierLevel < 2) return 1.0F;
-        if (state.is(BlockTags.NEEDS_STONE_TOOL) && tierLevel < 1) return 1.0F;
-
-        return switch (typeName) {
-            case "IRON", "BRASS",
-                 "IRON_AMETHYST", "BRASS_AMETHYST",
-                 "IRON_QUARTZ",   "BRASS_QUARTZ",
-                 "IRON_OBSIDIAN", "BRASS_OBSIDIAN"    -> Tiers.IRON.getSpeed();
-            case "DIAMOND",
-                 "DIAMOND_AMETHYST",
-                 "DIAMOND_QUARTZ",
-                 "DIAMOND_OBSIDIAN"                   -> Tiers.DIAMOND.getSpeed();
-            case "NETHERITE",
-                 "NETHERITE_AMETHYST",
-                 "NETHERITE_QUARTZ",
-                 "NETHERITE_OBSIDIAN",
-                 "CREATIVE"                           -> Tiers.NETHERITE.getSpeed();
-            default -> 1.0F;
-        };
+        Tier tier = toolTier(stack);
+        return tier != null && canHarvest(tier, state) ? tier.getSpeed() : 1.0F;
     }
 
     @Override
     public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+        Tier tier = toolTier(stack);
+        return tier != null && canHarvest(tier, state);
+    }
+
+    private static boolean canHarvest(Tier tier, BlockState state) {
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) && !state.is(tier.getIncorrectBlocksForDrops());
+    }
+
+    private static Tier toolTier(ItemStack stack) {
         String typeName = stack.get(ModDataComponents.PNEUMATIC_DRILL_HEAD.get());
-        if (typeName == null) return false;
-        if (!state.is(BlockTags.MINEABLE_WITH_PICKAXE)) return false;
-
-        int tierLevel = getTierLevel(typeName);
-
-        if (state.is(BlockTags.NEEDS_DIAMOND_TOOL)) return tierLevel >= 3;
-        if (state.is(BlockTags.NEEDS_IRON_TOOL)) return tierLevel >= 2;
-        return !state.is(BlockTags.NEEDS_STONE_TOOL) || tierLevel >= 1;
+        if (typeName == null) return null;
+        return HeadSpec.parse(typeName).result()
+                .map(spec -> switch (spec.tier()) {
+                    case IRON, BRASS -> Tiers.IRON;
+                    case DIAMOND -> Tiers.DIAMOND;
+                    case NETHERITE, CREATIVE -> Tiers.NETHERITE;
+                })
+                .orElse(null);
     }
 
-    private int getTierLevel(String typeName) {
-        return switch (typeName) {
-            case "IRON", "BRASS",
-                 "IRON_AMETHYST", "BRASS_AMETHYST",
-                 "IRON_QUARTZ",   "BRASS_QUARTZ",
-                 "IRON_OBSIDIAN", "BRASS_OBSIDIAN"    -> 2;
-            case "DIAMOND",
-                 "DIAMOND_AMETHYST",
-                 "DIAMOND_QUARTZ",
-                 "DIAMOND_OBSIDIAN"                   -> 3;
-            case "NETHERITE",
-                 "NETHERITE_AMETHYST",
-                 "NETHERITE_QUARTZ",
-                 "NETHERITE_OBSIDIAN",
-                 "CREATIVE"                           -> 4;
-            default -> 0;
-        };
-    }
     private ItemStack installedHead(ItemStack drill) {
         String typeName = drill.get(ModDataComponents.PNEUMATIC_DRILL_HEAD.get());
         if (typeName == null) return ItemStack.EMPTY;

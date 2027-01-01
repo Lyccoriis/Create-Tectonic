@@ -11,6 +11,7 @@
 - Fluid veins with huge yields fill the tank instead of stalling.
 - Fortune drill heads no longer copy ore blocks that drop themselves.
 - JEI names the dimension of veins from other mods.
+- The pneumatic drill respects modded harvest levels.
 
 ### Added
 - Create Tectonic has its own creative tab with named sections.
