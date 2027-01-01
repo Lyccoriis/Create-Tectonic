@@ -9,6 +9,7 @@ import com.simibubi.create.foundation.utility.BlockHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -64,8 +65,10 @@ public final class MechanicalDrillHeads {
 
     public static void breakBlock(Level level, BlockPos pos, boolean silkTouch, int copies, Consumer<ItemStack> output) {
         ItemStack tool = silkTouch ? silkTouchTool(level) : ItemStack.EMPTY;
+        Item block = level.getBlockState(pos).getBlock().asItem();
         BlockHelper.destroyBlockAs(level, pos, null, tool, 1.0F, stack -> {
-            for (int i = 0; i < copies; i++) {
+            int times = stack.is(block) ? 1 : copies;
+            for (int i = 0; i < times; i++) {
                 output.accept(stack.copy());
             }
         });

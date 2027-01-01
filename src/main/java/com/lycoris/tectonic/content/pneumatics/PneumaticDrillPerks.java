@@ -76,7 +76,7 @@ public class PneumaticDrillPerks {
             sendParticle(player, pos, DrillPerkParticlePayload.PerkType.AMETHYST);
             for (int i = 0; i < extra; i++) {
                 for (ItemStack drop : Block.getDrops(state, level, pos, null)) {
-                    Block.popResource(level, pos, drop);
+                    if (!drop.is(state.getBlock().asItem())) Block.popResource(level, pos, drop);
                 }
             }
         }

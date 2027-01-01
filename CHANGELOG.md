@@ -9,6 +9,7 @@
 - Ore files with unknown items or tiers are skipped.
 - Two ore files can share one item as rich and poor veins.
 - Fluid veins with huge yields fill the tank instead of stalling.
+- Fortune drill heads no longer copy ore blocks that drop themselves.
 
 ### Added
 - Create Tectonic has its own creative tab with named sections.
