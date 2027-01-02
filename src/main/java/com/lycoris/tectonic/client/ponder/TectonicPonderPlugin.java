@@ -32,5 +32,7 @@ public class TectonicPonderPlugin implements PonderPlugin {
                 .addStoryBoard("research_table", ResearchTableScenes::book);
         helper.forComponents(ModItems.FIELD_SAMPLE_BAG.getId())
                 .addStoryBoard("haversack", FieldGearScenes::haversack);
+        helper.forComponents(ModItems.RED_BRASS_COMPASS.getId())
+                .addStoryBoard("compass", FieldGearScenes::compass);
     }
 }

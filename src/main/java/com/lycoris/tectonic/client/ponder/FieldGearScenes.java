@@ -3,6 +3,7 @@ package com.lycoris.tectonic.client.ponder;
 import com.lycoris.tectonic.registry.ModItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 import net.createmod.catnip.math.Pointing;
+import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.minecraft.core.BlockPos;
@@ -11,7 +12,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public final class FieldGearScenes {
+    private static final BlockPos ROCK = new BlockPos(4, 1, 2);
     private static final BlockPos BAG = new BlockPos(2, 1, 2);
+    private static final BlockPos NEEDLE = new BlockPos(2, 1, 2);
 
     private FieldGearScenes() {}
 
@@ -89,6 +92,65 @@ public final class FieldGearScenes {
                 .text("Ordinary items fit too, so it works as a bag")
                 .attachKeyFrame()
                 .independent(90);
+        scene.idle(70);
+        panel.hide(scene);
+        scene.idle(15);
+    }
+
+    public static void compass(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("redbrass_compass", "Following a Red Brass Compass");
+        scene.configureBasePlate(0, 0, 5);
+        scene.showBasePlate();
+        scene.idle(5);
+        ItemStack compass = ModItems.RED_BRASS_COMPASS.asItem().getDefaultInstance();
+        scene.world().showSection(util.select().position(ROCK), Direction.DOWN);
+        scene.idle(10);
+        scene.world().showSection(util.select().position(NEEDLE), Direction.DOWN);
+        scene.idle(10);
+        PonderMachines.display(scene, NEEDLE, compass);
+
+        scene.overlay().showControls(util.vector().topOf(NEEDLE), Pointing.DOWN, 35).withItem(compass);
+        scene.overlay().showLine(PonderPalette.OUTPUT, util.vector().topOf(NEEDLE),
+                util.vector().topOf(ROCK), 70);
+        scene.idle(40);
+        scene.overlay().showText(70)
+                .text("A Red Brass Compass points at the nearest vein with ore left")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().topOf(ROCK));
+        scene.idle(80);
+
+        scene.world().hideSection(util.select().position(ROCK), Direction.UP);
+        scene.overlay().showControls(util.vector().topOf(NEEDLE), Pointing.DOWN, 35).withItem(compass);
+        scene.idle(40);
+        scene.overlay().showText(70)
+                .colored(PonderPalette.RED)
+                .text("The needle spins when no vein is in range")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().topOf(NEEDLE));
+        scene.idle(80);
+
+        BookGui panel = BookGui.complete();
+        scene.overlay().showControls(util.vector().topOf(NEEDLE), Pointing.DOWN, 30)
+                .rightClick()
+                .withItem(ModItems.TECTONIC_COMPENDIUM.asItem().getDefaultInstance());
+        scene.idle(35);
+        scene.overlay().showText(60)
+                .text("Right click with the Compendium to open a vein page")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().topOf(NEEDLE));
+        scene.idle(65);
+        panel.turn(scene, BookGui.Page.VEIN, BookGui.Spot.NONE);
+        panel.show(scene);
+        scene.idle(15);
+        panel.turn(scene, BookGui.Page.VEIN, BookGui.Spot.COMPASS_TAG);
+        scene.overlay().showText(60)
+                .text("The compass tag aims a carried compass at that vein")
+                .attachKeyFrame()
+                .independent(70);
         scene.idle(70);
         panel.hide(scene);
         scene.idle(15);

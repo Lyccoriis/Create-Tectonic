@@ -61,5 +61,8 @@
 #### Driller's Haversack
 - Sample collecting gets its own scene.
 
+#### Red Brass Compass
+- How it finds the nearest vein.
+
 #### Reinforced Iron Sheet
 - Making casing is now explained.
