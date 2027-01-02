@@ -58,5 +58,8 @@
 #### Research Table
 - Covers studying samples and reading the book.
 
+#### Driller's Haversack
+- Sample collecting gets its own scene.
+
 #### Reinforced Iron Sheet
 - Making casing is now explained.
