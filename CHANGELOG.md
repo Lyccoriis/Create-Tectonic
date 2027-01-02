@@ -48,5 +48,8 @@
 
 ### Ponder
 
+#### Reinforced Iron Casing
+- Cogwheel encasing is covered as well.
+
 #### Reinforced Iron Sheet
 - Making casing is now explained.
