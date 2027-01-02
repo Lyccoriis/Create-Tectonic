@@ -50,6 +50,7 @@
 
 #### Reinforced Iron Casing
 - Cogwheel encasing is covered as well.
+- Shows encasing shafts and fluid pipes.
 
 #### Reinforced Iron Sheet
 - Making casing is now explained.

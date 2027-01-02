@@ -18,7 +18,9 @@ public class TectonicPonderPlugin implements PonderPlugin {
                 .addStoryBoard("casing_making", CasingCraftScenes::making)
                 .addStoryBoard(ResourceLocation.fromNamespaceAndPath("create", "shaft/encasing"),
                         ReinforcedCasingScenes::shaft)
-                .addStoryBoard("casing_cogs", CasingCraftScenes::cogwheels);
+                .addStoryBoard("casing_cogs", CasingCraftScenes::cogwheels)
+                .addStoryBoard(ResourceLocation.fromNamespaceAndPath("create", "fluid_pipe/encasing"),
+                        ReinforcedCasingScenes::pipe);
         helper.forComponents(ModItems.REINFORCED_IRON_SHEET.getId())
                 .addStoryBoard("casing_making", CasingCraftScenes::making);
     }
