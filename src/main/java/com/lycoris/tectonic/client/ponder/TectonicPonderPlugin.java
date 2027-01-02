@@ -23,5 +23,10 @@ public class TectonicPonderPlugin implements PonderPlugin {
                         ReinforcedCasingScenes::pipe);
         helper.forComponents(ModItems.REINFORCED_IRON_SHEET.getId())
                 .addStoryBoard("casing_making", CasingCraftScenes::making);
+
+        helper.forComponents(ModItems.PROSPECTOR_PICKAXE.getId())
+                .addStoryBoard("research_table", ResearchTableScenes::studying);
+        helper.forComponents(ModBlocks.RESEARCH_TABLE.getId(), ModItems.ROCK_SAMPLE.getId())
+                .addStoryBoard("research_table", ResearchTableScenes::studying);
     }
 }
