@@ -52,5 +52,8 @@
 - Cogwheel encasing is covered as well.
 - Shows encasing shafts and fluid pipes.
 
+#### Research Table
+- Covers studying samples and reading the book.
+
 #### Reinforced Iron Sheet
 - Making casing is now explained.

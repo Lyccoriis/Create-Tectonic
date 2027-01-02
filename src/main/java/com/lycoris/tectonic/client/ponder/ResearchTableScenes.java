@@ -65,6 +65,64 @@ public final class ResearchTableScenes {
         scene.markAsFinished();
     }
 
+    public static void book(SceneBuilder scene, SceneBuildingUtil util) {
+        scene.title("research_table_book", "Using the Book");
+        ItemStack upgrade = ModItems.FIELD_QUILL.asItem().getDefaultInstance();
+        show(scene, util);
+        display(scene, true, ItemStack.EMPTY, false, 0);
+        scene.idle(10);
+
+        scene.overlay().showControls(util.vector().topOf(MAIN), Pointing.DOWN, 35)
+                .rightClick()
+                .withItem(upgrade);
+        scene.idle(7);
+        display(scene, true, upgrade, false, 0);
+        scene.idle(33);
+        scene.overlay().showText(70)
+                .text("Studying an upgrade item teaches it to the book")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().topOf(MAIN));
+        scene.idle(60);
+        display(scene, true, ItemStack.EMPTY, false, 0);
+        scene.effects().indicateSuccess(MAIN);
+        scene.idle(20);
+
+        BookGui panel = BookGui.complete();
+        scene.overlay().showControls(util.vector().topOf(BOOK_SIDE), Pointing.DOWN, 30)
+                .rightClick();
+        scene.idle(35);
+        scene.overlay().showText(60)
+                .text("An empty hand on the book side opens the Compendium")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().topOf(BOOK_SIDE));
+        scene.idle(65);
+        panel.show(scene);
+        scene.idle(15);
+        panel.turn(scene, BookGui.Page.INDEX, BookGui.Spot.ORES);
+        scene.overlay().showText(60)
+                .text("It starts on the index of every ore found")
+                .attachKeyFrame()
+                .independent(70);
+        scene.idle(70);
+        panel.hide(scene);
+        scene.idle(15);
+
+        scene.overlay().showControls(util.vector().topOf(BOOK_SIDE), Pointing.DOWN, 35)
+                .rightClick()
+                .whileSneaking();
+        scene.idle(7);
+        display(scene, false, ItemStack.EMPTY, false, 0);
+        scene.idle(33);
+        scene.overlay().showText(70)
+                .text("Sneaking with an empty hand takes things back out")
+                .attachKeyFrame()
+                .placeNearTarget()
+                .pointAt(util.vector().topOf(BOOK_SIDE));
+        scene.idle(80);
+    }
+
     private static void show(SceneBuilder scene, SceneBuildingUtil util) {
         scene.configureBasePlate(0, 0, 6);
         scene.showBasePlate();

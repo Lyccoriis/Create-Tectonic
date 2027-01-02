@@ -27,6 +27,7 @@ public class TectonicPonderPlugin implements PonderPlugin {
         helper.forComponents(ModItems.PROSPECTOR_PICKAXE.getId())
                 .addStoryBoard("research_table", ResearchTableScenes::studying);
         helper.forComponents(ModBlocks.RESEARCH_TABLE.getId(), ModItems.ROCK_SAMPLE.getId())
-                .addStoryBoard("research_table", ResearchTableScenes::studying);
+                .addStoryBoard("research_table", ResearchTableScenes::studying)
+                .addStoryBoard("research_table", ResearchTableScenes::book);
     }
 }

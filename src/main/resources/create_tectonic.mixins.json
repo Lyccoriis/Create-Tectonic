@@ -4,6 +4,6 @@
     "package": "com.lycoris.tectonic.mixin",
     "compatibilityLevel": "JAVA_21",
     "mixins": ["CartographyTableMenuMixin", "ContraptionDropMixin", "PlayerAttackMixin"],
-    "client": ["client.CreativeScreenAccessor", "client.CreativeScreenMixin", "client.GuiAccessor", "client.ItemInHandRendererMixin", "client.PlayerRendererMixin"],
+    "client": ["client.CreativeScreenAccessor", "client.CreativeScreenMixin", "client.GuiAccessor", "client.ItemInHandRendererMixin", "client.PlayerRendererMixin", "client.PonderUiBlurMixin"],
     "injectors": {"defaultRequire": 1}
 }
