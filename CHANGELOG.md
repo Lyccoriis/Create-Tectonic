@@ -48,6 +48,9 @@
 
 ### Ponder
 
+#### Prospector's Pick
+- Shows how to read the ground and study a sample.
+
 #### Reinforced Iron Casing
 - Cogwheel encasing is covered as well.
 - Shows encasing shafts and fluid pipes.
